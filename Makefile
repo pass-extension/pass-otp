@@ -21,9 +21,7 @@ all:
 install_share:
 	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} "${DESTDIR}${BASHCOMPDIR}/pass-${EXT}"
 	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} "${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}"
-ifneq (,$(wildcard ./share/man/man1/pass-${EXT}.1))
 	${INSTALL_DATA} -D share/man/man1/pass-${EXT}.1 "${DESTDIR}${MANDIR}/man1/pass-${EXT}.1"
-endif
 
 install: install_share
 	${INSTALL_PROGRAM} -D ${EXT}.bash "${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash"
@@ -42,9 +40,6 @@ $(T):
 lint:
 	shellcheck --shell=bash ${EXT}.bash tests/commons tests/results tests/xclip tests/fake-* tests/*.sh
 
-docs:
-	pandoc -t man -s -o share/man/man1/pass-${EXT}.1 share/man/man1/pass-${EXT}.md
-
-check: lint tests docs
+check: lint tests
 
 .PHONY: install tests $(T) lint check
