@@ -1,0 +1,46 @@
+.TH pass\-otp\-code 1 2026-11-28 "Password store OTP extension"
+.SH NAME
+pass\-otp\-code \- generate and print an OTP code
+.SH SYNOPSIS
+.SY pass\~otp\~code
+.RI [ options \~.\|.\|.\&]
+.I pass-name
+.YS
+.SY pass\~otp\~show
+.RI [ options \~.\|.\|.\&]
+.I pass-name
+.YS
+.SH DESCRIPTION
+Generate and print an OTP code from the secret key stored in
+\f[I]pass-name\f[R] using \f[B]oathtool\f[R](1).
+.SH OPTIONS
+.TP
+.B \-\-clip
+.TQ
+.B \-c
+Do not print the
+code but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
+then restore the clipboard after 45 (or
+\f[I]PASSWORD_STORE_CLIP_TIME\f[R]) seconds.
+.TP
+.B \-\-quiet
+.TQ
+.B \-q
+Do not print the
+git update message to standard out.
+.SH VERSIONS
+.B show
+is a synonym for the
+.B code
+command.
+.SH SEE ALSO
+.BR pass\-otp (1)
+.SH COPYING
+SPDX-License-Identifier:
+.UR https://\:gnu.org/\:licenses/\:gpl.html
+GPL-3.0-or-later
+.UE
+.br
+This is free software: you are free to change and redistribute it.
+.br
+There is NO WARRANTY, to the extent permitted by law.
