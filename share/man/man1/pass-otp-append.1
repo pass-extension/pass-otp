@@ -1,0 +1,71 @@
+.TH pass\-otp\-append 1 2026-11-28 "Password store OTP extension"
+.SH NAME
+pass\-otp\-append \- append a new OTP secret into the password store
+.SH SYNOPSIS
+.SY pass\~otp\~append
+.RI [ options \~.\|.\|.\&]
+.I pass-name
+.YS
+.SH DESCRIPTION
+Append an OTP secret to the password stored in \f[I]pass-name\f[R],
+preserving any existing lines.
+.P
+The secret is consumed from stdin.
+.P
+If \f[I]pass-name\f[R] is not specified, convert the
+\f[I]issuer:accountname\f[R] URI label to a path in the form of
+\f[I]issuer/accountname\f[R].
+.SH OPTIONS
+.TP
+.B \-\-force
+.TQ
+.B \-f
+Do not prompt before overwriting an existing secret.
+.TP
+.B \-\-echo
+.TQ
+.B \-e
+Echo input when running this command interactively.
+.TP
+.B \-\-secret
+.TQ
+.B \-s
+Prompt for the
+.I secret
+value, assuming SHA1 algorithm, 30-second period, and 6 OTP digits.
+.IP
+One or both of
+.B \-\-issuer
+and
+.B \-\-account
+must also be specified.
+.IP
+If \f[CR]\-\-secret\f[R] is not specified, prompt for a key URI; see the
+documentation at
+.UR https://github.com/google/google\-authenticator/wiki/Key\-Uri\-Format
+.UE
+for the key URI specification.
+.TP
+.BI \-\-issuer \~issuer
+.TQ
+.BI \-i \~issuer
+.TP
+.BI \-\-account \~account
+.TQ
+.BI \-a \~account
+.SH STANDARDS
+.UR https://github.com/google/google\-authenticator/wiki/Key\-Uri\-Format
+otpauth://
+.UE
+.SH SEE ALSO
+.BR pass\-otp (1),
+.BR pass\-otp\-insert (1)
+.SH COPYING
+SPDX-License-Identifier:
+.UR https://\:gnu.org/\:licenses/\:gpl.html
+GPL-3.0-or-later
+.UE
+.br
+This is free software: you are free to change and redistribute it.
+.br
+There is NO WARRANTY, to the extent permitted by law.
