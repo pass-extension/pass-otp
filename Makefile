@@ -7,6 +7,7 @@ prefix ?= /usr/local
 LIBDIR ?= ${prefix}/lib
 datarootdir ?= ${prefix}/share
 mandir ?= ${datarootdir}/man
+man1dir ?= ${mandir}/man1
 SYSTEM_EXTENSION_DIR ?= ${LIBDIR}/password-store/extensions
 BASHCOMPDIR ?= ${datarootdir}/bash-completion/completions
 ZSHCOMPDIR ?= ${datarootdir}/zsh/site-functions
@@ -24,7 +25,7 @@ all:
 install_share:
 	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${BASHCOMPDIR}/pass-${EXT}'
 	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}'
-	${INSTALL_DATA} -D -t '${DESTDIR}${mandir}/man1/' ${MANPAGES}
+	${INSTALL_DATA} -D -t '${DESTDIR}${man1dir}/' ${MANPAGES}
 
 install: install_share
 	${INSTALL_PROGRAM} -D ${EXT}.bash '${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash'
