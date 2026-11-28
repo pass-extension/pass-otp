@@ -12,7 +12,7 @@ pass\-otp \- A pass(1) extension for managing one-time-password (OTP) tokens.
 \f[B]otp\f[R] command for adding OTP secrets, generating OTP codes, and
 displaying secret key URIs using the standard \f[I]otpauth://\f[R]
 scheme.
-.PP
+.P
 If no \f[I]command\f[R] is specified, \f[I]command\f[R] defaults to
 \f[B]code\f[R].
 .SH COMMANDS
@@ -32,18 +32,18 @@ This command is alternatively named \f[B]show\f[R].
 Prompt for and insert a new OTP secret into the password store at
 \f[I]pass-name\f[R].
 .RS
-.PP
+.P
 If \f[CR]\-\-secret\f[R] is specified, prompt for the \f[I]secret\f[R]
 value, assuming SHA1 algorithm, 30-second period, and 6 OTP digits.
 One or both of \f[I]issuer\f[R] and \f[I]account\f[R] must also be
 specified.
-.PP
+.P
 If \f[CR]\-\-secret\f[R] is not specified, prompt for a key URI; see the
 documentation at \c
 .UR https://github.com/google/google-authenticator/wiki/Key-Uri-Format
 .UE \c
 \ for the key URI specification.
-.PP
+.P
 The secret is consumed from stdin; specify \f[CR]\-\-echo\f[R] or
 \f[CR]\-e\f[R] to echo input when running this command interactively.
 If \f[I]pass-name\f[R] is not specified, convert the
@@ -52,7 +52,7 @@ If \f[I]pass-name\f[R] is not specified, convert the
 Prompt before overwriting an existing secret, unless
 \f[CR]\-\-force\f[R] or \f[CR]\-f\f[R] is specified.
 This command is alternatively named \f[B]add\f[R].
-.PP
+.P
 \f[CR]\-\-path\f[R] specifies a path prefix to the generated path from
 the URI label.
 .RE
@@ -61,18 +61,18 @@ the URI label.
 Append an OTP secret to the password stored in \f[I]pass-name\f[R],
 preserving any existing lines.
 .RS
-.PP
+.P
 If \f[CR]\-\-secret\f[R] is specified, prompt for the \f[I]secret\f[R]
 value, assuming SHA1 algorithm, 30-second period, and 6 OTP digits.
 One or both of \f[I]issuer\f[R] and \f[I]account\f[R] must also be
 specified.
-.PP
+.P
 If \f[CR]\-\-secret\f[R] is not specified, prompt for a key URI; see the
 documentation at \c
 .UR https://github.com/google/google-authenticator/wiki/Key-Uri-Format
 .UE \c
 \ for the key URI specification.
-.PP
+.P
 The URI is consumed from stdin; specify \f[CR]\-\-echo\f[R] or
 \f[CR]\-e\f[R] to echo input when running this command interactively.
 Prompt before overwriting an existing secret, unless
@@ -111,12 +111,12 @@ This program is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or (at your
 option) any later version.
-.PP
+.P
 This program is distributed in the hope that it will be useful, but
 WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 See the GNU General Public License for more details.
-.PP
+.P
 You should have received a copy of the GNU General Public License along
 with this program.
 If not, see \c
