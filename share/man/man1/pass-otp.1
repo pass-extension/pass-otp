@@ -18,35 +18,8 @@ If no \f[I]command\f[R] is specified, \f[I]command\f[R] defaults to
 .SH COMMANDS
 .TP
 .BR pass\-otp\-code (1)
-.TP
-\f[B]pass otp insert\f[R] [ \f[CR]\-\-force\f[R], \f[CR]\-f\f[R] ] [ \f[CR]\-\-echo\f[R], \f[CR]\-e\f[R] ] [ [ \f[CR]\-\-secret\f[R], \f[CR]\-s\f[R] ] [ \f[CR]\-\-issuer\f[R], \f[CR]\-i\f[R] \f[I]issuer\f[R] ] [ \f[CR]\-\-account\f[R], \f[CR]\-a\f[R] \f[I]account\f[R] ] [ \f[CR]\-\-path\f[R], \f[CR]\-p\f[R] \f[I]path-name\f[R] ] ] [ \f[I]pass-name\f[R] ]
-Prompt for and insert a new OTP secret into the password store at
-\f[I]pass-name\f[R].
-.RS
-.P
-If \f[CR]\-\-secret\f[R] is specified, prompt for the \f[I]secret\f[R]
-value, assuming SHA1 algorithm, 30-second period, and 6 OTP digits.
-One or both of \f[I]issuer\f[R] and \f[I]account\f[R] must also be
-specified.
-.P
-If \f[CR]\-\-secret\f[R] is not specified, prompt for a key URI; see the
-documentation at \c
-.UR https://github.com/google/google-authenticator/wiki/Key-Uri-Format
-.UE \c
-\ for the key URI specification.
-.P
-The secret is consumed from stdin; specify \f[CR]\-\-echo\f[R] or
-\f[CR]\-e\f[R] to echo input when running this command interactively.
-If \f[I]pass-name\f[R] is not specified, convert the
-\f[I]issuer:accountname\f[R] URI label to a path in the form of
-\f[I]issuer/accountname\f[R].
-Prompt before overwriting an existing secret, unless
-\f[CR]\-\-force\f[R] or \f[CR]\-f\f[R] is specified.
-This command is alternatively named \f[B]add\f[R].
-.P
-\f[CR]\-\-path\f[R] specifies a path prefix to the generated path from
-the URI label.
-.RE
+.TQ
+.BR pass\-otp\-insert (1)
 .TP
 \f[B]pass otp append\f[R] [ \f[CR]\-\-force\f[R], \f[CR]\-f\f[R] ] [ \f[CR]\-\-echo\f[R], \f[CR]\-e\f[R] ] [ [ \f[CR]\-\-secret\f[R], \f[CR]\-s\f[R] ] [ \f[CR]\-\-issuer\f[R], \f[CR]\-i\f[R] \f[I]issuer\f[R] ] [ \f[CR]\-\-account\f[R], \f[CR]\-a\f[R] \f[I]account\f[R] ] ] \f[I]pass-name\f[R]
 Append an OTP secret to the password stored in \f[I]pass-name\f[R],
