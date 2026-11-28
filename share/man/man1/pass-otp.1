@@ -17,16 +17,7 @@ If no \f[I]command\f[R] is specified, \f[I]command\f[R] defaults to
 \f[B]code\f[R].
 .SH COMMANDS
 .TP
-\f[B]pass otp code\f[R] [ \f[CR]\-\-clip\f[R], \f[CR]\-c\f[R] ] [ \f[CR]\-\-quiet\f[R], \f[CR]\-q\f[R] ] \f[I]pass-name\f[R]
-Generate and print an OTP code from the secret key stored in
-\f[I]pass-name\f[R] using \f[B]oathtool\f[R](1).
-If \f[CR]\-\-clip\f[R] or \f[CR]\-c\f[R] is specified, do not print the
-code but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
-then restore the clipboard after 45 (or
-\f[I]PASSWORD_STORE_CLIP_TIME\f[R]) seconds.
-If \f[CR]\-\-quiet\f[R] or \f[CR]\-q\f[R] is specified, do not print the
-git update message to standard out.
-This command is alternatively named \f[B]show\f[R].
+.BR pass\-otp\-code (1)
 .TP
 \f[B]pass otp insert\f[R] [ \f[CR]\-\-force\f[R], \f[CR]\-f\f[R] ] [ \f[CR]\-\-echo\f[R], \f[CR]\-e\f[R] ] [ [ \f[CR]\-\-secret\f[R], \f[CR]\-s\f[R] ] [ \f[CR]\-\-issuer\f[R], \f[CR]\-i\f[R] \f[I]issuer\f[R] ] [ \f[CR]\-\-account\f[R], \f[CR]\-a\f[R] \f[I]account\f[R] ] [ \f[CR]\-\-path\f[R], \f[CR]\-p\f[R] \f[I]path-name\f[R] ] ] [ \f[I]pass-name\f[R] ]
 Prompt for and insert a new OTP secret into the password store at
