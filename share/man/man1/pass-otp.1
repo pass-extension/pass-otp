@@ -22,16 +22,8 @@ If no \f[I]command\f[R] is specified, \f[I]command\f[R] defaults to
 .BR pass\-otp\-insert (1)
 .TQ
 .BR pass\-otp\-append (1)
-.TP
-\f[B]pass otp uri\f[R] [ \f[CR]\-\-clip\f[R], \f[CR]\-c\f[R] | \f[CR]\-\-qrcode\f[R], \f[CR]\-q\f[R] ] \f[I]pass-name\f[R]
-Print the key URI stored in \f[I]pass-name\f[R] to stdout.
-If \f[CR]\-\-clip\f[R] or \f[CR]\-c\f[R] is specified, do not print the
-URI but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
-then restore the clipboard after 45 (or
-\f[I]PASSWORD_STORE_CLIP_TIME\f[R]) seconds.
-If \f[CR]\-\-qrcode\f[R] or \f[CR]\-q\f[R] is specified, do not print
-the URI but instead display a QR code using \f[B]qrencode\f[R](1) either
-to the terminal or graphically if supported.
+.TQ
+.BR pass\-otp\-uri (1)
 .TP
 \f[B]pass otp validate\f[R] \f[I]uri\f[R]
 Test a URI string for validity according to the Key Uri Format.
@@ -47,7 +39,7 @@ Show version information.
 \f[B]\f[CB]help\f[B], \f[CB]\-h\f[B], \f[CB]\-\-help\f[B]\f[R]
 Show usage message.
 .SH SEE ALSO
-\f[CR]pass(1)\f[R], \f[CR]qrencode(1)\f[R], \f[CR]zbarimg(1)\f[R],
+\f[CR]pass(1)\f[R],
 \f[CR]pass\-import(1)\f[R], \f[CR]pass\-update(1)\f[R],
 \f[CR]pass\-audit(1)\f[R]
 .SH COPYING
