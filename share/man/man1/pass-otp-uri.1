@@ -15,8 +15,9 @@ Print the key URI stored in \f[I]pass-name\f[R] to stdout.
 .B \-c
 Do not print the
 URI but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
-then restore the clipboard after 45 (or
-\f[I]PASSWORD_STORE_CLIP_TIME\f[R]) seconds.
+then restore the clipboard after
+.I PASSWORD_STORE_CLIP_TIME
+seconds.
 .TP
 .B \-\-qrcode
 .TQ
@@ -24,6 +25,15 @@ then restore the clipboard after 45 (or
 Do not print
 the URI but instead display a QR code using \f[B]qrencode\f[R](1) either
 to the terminal or graphically if supported.
+.SH ENVIRONMENT
+.TP
+.I PASSWORD_STORE_CLIP_TIME
+See
+.B \-c
+above.
+Defaults to
+.B 45
+if not set.
 .SH SEE ALSO
 .BR pass\-otp (1),
 .BR qrencode (1),

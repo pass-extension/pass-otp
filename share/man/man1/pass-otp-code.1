@@ -20,14 +20,24 @@ Generate and print an OTP code from the secret key stored in
 .B \-c
 Do not print the
 code but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
-then restore the clipboard after 45 (or
-\f[I]PASSWORD_STORE_CLIP_TIME\f[R]) seconds.
+then restore the clipboard after
+.I PASSWORD_STORE_CLIP_TIME
+seconds.
 .TP
 .B \-\-quiet
 .TQ
 .B \-q
 Do not print the
 git update message to standard out.
+.SH ENVIRONMENT
+.TP
+.I PASSWORD_STORE_CLIP_TIME
+See
+.B \-c
+above.
+Defaults to
+.B 45
+if not set.
 .SH VERSIONS
 .B show
 is a synonym for the
