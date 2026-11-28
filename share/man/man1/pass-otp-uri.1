@@ -1,0 +1,39 @@
+.TH pass\-otp\-uri 1 2026-11-28 "Password store OTP extension"
+.SH NAME
+pass\-otp\-uri \- print a key otpauth:// URI
+.SH SYNOPSIS
+.SY pass\~otp\~uri
+.RI [ options \~.\|.\|.\&]
+.I pass-name
+.YS
+.SH DESCRIPTION
+Print the key URI stored in \f[I]pass-name\f[R] to stdout.
+.SH OPTIONS
+.TP
+.B \-\-clip
+.TQ
+.B \-c
+Do not print the
+URI but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
+then restore the clipboard after 45 (or
+\f[I]PASSWORD_STORE_CLIP_TIME\f[R]) seconds.
+.TP
+.B \-\-qrcode
+.TQ
+.B \-q
+Do not print
+the URI but instead display a QR code using \f[B]qrencode\f[R](1) either
+to the terminal or graphically if supported.
+.SH SEE ALSO
+.BR pass\-otp (1),
+.BR qrencode (1),
+.BR zbarimg (1)
+.SH COPYING
+SPDX-License-Identifier:
+.UR https://\:gnu.org/\:licenses/\:gpl.html
+GPL-3.0-or-later
+.UE
+.br
+This is free software: you are free to change and redistribute it.
+.br
+There is NO WARRANTY, to the extent permitted by law.
