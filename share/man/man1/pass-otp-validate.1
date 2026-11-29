@@ -6,7 +6,22 @@ pass\-otp\-validate \- print a key otpauth:// URI
 .I uri
 .YS
 .SH DESCRIPTION
-Test a URI string for validity according to the Key Uri Format.
+Test a URI string for validity according to the Key Uri Format:
+a label,
+a base32
+.IR secret ,
+a
+.I counter
+for HOTP,
+and,
+when given,
+a positive
+.I digits
+and
+.I period
+and an
+.I algorithm
+among SHA1, SHA256 and SHA512.
 For more information about this format, see the documentation at
 .UR https://github.com/google/google\-authenticator/wiki/Key\-Uri\-Format
 .UE .
