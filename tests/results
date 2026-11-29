@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pass extensions - Password Store Extensions (https://www.pass-extension.org)
+# pass extensions - Password Store Extensions (https://pass-extension.org)
 # Copyright (C) 2008-2012 Git project
 # Copyright (C) 2017-2026 Alexandre PUJOL <alexandre@pujol.io>.
 # SPDX-License-Identifier: GPL-2.0-or-later
