@@ -1,3 +1,5 @@
+[<img src="https://gitlab.com/uploads/-/system/project/avatar/89503761/logo.png" align="right" height="110"/>][github-link]
+
 # pass-otp
 
 [![][workflow]][action] [![][gitlab]][gitlab-link] [![][coverage]][coverage-link] [![][release]][release-link]
