@@ -7,15 +7,18 @@ pass\-otp\-uri \- print a key otpauth:// URI
 .I pass-name
 .YS
 .SH DESCRIPTION
-Print the key URI stored in \f[I]pass-name\f[R] to stdout.
+Print the key URI stored in
+.I pass-name
+to stdout.
 .SH OPTIONS
 .TP
 .B \-\-clip
 .TQ
 .B \-c
 Do not print the
-URI but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
-then restore the clipboard after
+URI but instead copy it to the clipboard using
+.BR xclip (1)
+and then restore the clipboard after
 .I PASSWORD_STORE_CLIP_TIME
 seconds.
 .TP
@@ -23,7 +26,9 @@ seconds.
 .TQ
 .B \-q
 Do not print
-the URI but instead display a QR code using \f[B]qrencode\f[R](1) either
+the URI but instead display a QR code using
+.BR qrencode (1)
+either
 to the terminal or graphically if supported.
 .SH ENVIRONMENT
 .TP

@@ -16,13 +16,17 @@ pass\-otp\-insert \- insert a new OTP secret into the password store
 .YS
 .SH DESCRIPTION
 Prompt for and insert a new OTP secret into the password store at
-\f[I]pass-name\f[R].
+.IR pass-name .
 .P
 The secret is consumed from stdin.
 .P
-If \f[I]pass-name\f[R] is not specified, convert the
-\f[I]issuer:accountname\f[R] URI label to a path in the form of
-\f[I]issuer/accountname\f[R].
+If
+.I pass-name
+is not specified,
+convert the
+.IB issuer : accountname
+URI label to a path in the form of
+.IR issuer/accountname .
 .SH OPTIONS
 .TP
 .B \-\-force
@@ -48,8 +52,11 @@ and
 .B \-\-account
 must also be specified.
 .IP
-If \f[CR]\-\-secret\f[R] is not specified, prompt for a key URI; see the
-documentation at
+If
+.B \-\-secret
+is not specified,
+prompt for a key URI;
+see the documentation at
 .UR https://github.com/google/google\-authenticator/wiki/Key\-Uri\-Format
 .UE
 for the key URI specification.

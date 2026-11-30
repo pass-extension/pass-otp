@@ -8,13 +8,23 @@ pass\-otp \- A pass(1) extension for managing one-time-password (OTP) tokens.
 .RI [ args \~.\|.\|.\&]
 .YS
 .SH DESCRIPTION
-\f[B]pass otp\f[R] extends the \f[B]pass\f[R](1) utility with the
-\f[B]otp\f[R] command for adding OTP secrets, generating OTP codes, and
-displaying secret key URIs using the standard \f[I]otpauth://\f[R]
+.B pass\~otp
+extends the
+.BR pass (1)
+utility with the
+.B otp
+command for
+adding OTP secrets, generating OTP codes, and displaying secret key URIs
+using the standard
+.B otpauth://
 scheme.
 .P
-If no \f[I]command\f[R] is specified, \f[I]command\f[R] defaults to
-\f[B]code\f[R].
+If no
+.I command
+is specified,
+.I command
+defaults to
+.BR code .
 .SH COMMANDS
 .TP
 .BR pass\-otp\-code (1)
@@ -28,15 +38,22 @@ If no \f[I]command\f[R] is specified, \f[I]command\f[R] defaults to
 .BR pass\-otp\-validate (1)
 .SH OPTIONS
 .TP
-\f[B]\f[CB]version\f[B], \f[CB]\-\-version\f[B]\f[R]
+.B version
+.TQ
+.B \-\-version
 Show version information.
 .TP
-\f[B]\f[CB]help\f[B], \f[CB]\-h\f[B], \f[CB]\-\-help\f[B]\f[R]
+.B help
+.TQ
+.B \-\-help
+.TQ
+.B \-h
 Show usage message.
 .SH SEE ALSO
-\f[CR]pass(1)\f[R],
-\f[CR]pass\-import(1)\f[R], \f[CR]pass\-update(1)\f[R],
-\f[CR]pass\-audit(1)\f[R]
+.BR pass (1),
+.BR pass\-import (1),
+.BR pass\-update (1),
+.BR pass\-audit (1)
 .SH COPYING
 SPDX-License-Identifier:
 .UR https://\:gnu.org/\:licenses/\:gpl.html

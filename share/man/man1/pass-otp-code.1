@@ -12,15 +12,18 @@ pass\-otp\-code \- generate and print an OTP code
 .YS
 .SH DESCRIPTION
 Generate and print an OTP code from the secret key stored in
-\f[I]pass-name\f[R] using \f[B]oathtool\f[R](1).
+.I pass-name
+using
+.BR oathtool (1).
 .SH OPTIONS
 .TP
 .B \-\-clip
 .TQ
 .B \-c
 Do not print the
-code but instead copy it to the clipboard using \f[B]xclip\f[R](1) and
-then restore the clipboard after
+code but instead copy it to the clipboard using
+.BR xclip (1)
+and then restore the clipboard after
 .I PASSWORD_STORE_CLIP_TIME
 seconds.
 .TP
