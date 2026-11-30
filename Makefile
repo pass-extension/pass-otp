@@ -20,9 +20,11 @@ all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
 
-install_share:
+install_share: install-man
 	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${BASHCOMPDIR}/pass-${EXT}'
 	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}'
+
+install-man:
 	${INSTALL_DATA} -D -t '${DESTDIR}${MANDIR}/man1/' ${MANPAGES}
 
 install: install_share
@@ -44,4 +46,4 @@ lint:
 
 check: lint tests
 
-.PHONY: install tests $(T) lint check
+.PHONY: install install-man tests $(T) lint check
