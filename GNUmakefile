@@ -1,4 +1,3 @@
-#!/usr/bin/make -f
 
 MAKEFLAGS += --silent
 
