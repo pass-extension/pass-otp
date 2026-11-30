@@ -17,17 +17,17 @@ INSTALL_PROGRAM ?= $(INSTALL) -m 0755
 MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
 
 all:
-	@echo "pass-${EXT} is a shell script and does not need compilation, it can be simply executed."
-	@echo "To install it try \"make install\" instead."
+	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
+	@echo 'To install it try "make install" instead.'
 
 install_share:
-	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} "${DESTDIR}${BASHCOMPDIR}/pass-${EXT}"
-	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} "${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}"
-	${INSTALL_DATA} -D -t "${DESTDIR}${MANDIR}/man1/" ${MANPAGES}
+	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${BASHCOMPDIR}/pass-${EXT}'
+	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}'
+	${INSTALL_DATA} -D -t '${DESTDIR}${MANDIR}/man1/' ${MANPAGES}
 
 install: install_share
-	${INSTALL_PROGRAM} -D ${EXT}.bash "${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash"
-	@echo "pass-${EXT} is installed successfully"
+	${INSTALL_PROGRAM} -D ${EXT}.bash '${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash'
+	@echo 'pass-${EXT} is installed successfully'
 
 COVERAGE ?= true
 TMP ?= /tmp/tests/pass-${EXT}
