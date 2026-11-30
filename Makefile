@@ -46,4 +46,4 @@ lint:
 
 check: lint tests
 
-.PHONY: install install-man tests $(T) lint check
+.PHONY: install install_share install-man tests $(T) lint check
