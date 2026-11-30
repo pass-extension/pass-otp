@@ -11,8 +11,8 @@ BASHCOMPDIR ?= ${PREFIX}/share/bash-completion/completions
 ZSHCOMPDIR ?= ${PREFIX}/share/zsh/site-functions
 
 INSTALL ?= install
-INSTALL_DATA ?= $(INSTALL) -m 0644
-INSTALL_PROGRAM ?= $(INSTALL) -m 0755
+INSTALL_DATA ?= ${INSTALL} -m 0644
+INSTALL_PROGRAM ?= ${INSTALL} -m 0755
 
 MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
 
