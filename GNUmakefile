@@ -37,7 +37,7 @@ install: install_share
 COVERAGE ?= true
 TMP ?= /tmp/tests/pass-${EXT}
 PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
-T = $(sort $(wildcard tests/*.sh))
+T ::= $(sort $(wildcard tests/*.sh))
 export COVERAGE TMP
 tests: $(T)
 	tests/results
