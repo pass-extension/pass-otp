@@ -2,6 +2,8 @@
 MAKEFLAGS += --silent
 
 EXT ?= otp
+
+DESTDIR ?=
 PREFIX ?= /usr/local
 LIBDIR ?= ${PREFIX}/lib
 MANDIR ?= ${PREFIX}/share/man
