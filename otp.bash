@@ -164,7 +164,7 @@ otp_token_line() {
 # Return 0 if found
 # Print the otpauth:// URI on stdout
 otp_find_line() {
-  local line otp_line_prefix otp_line_uri
+  local line
   while IFS= read -r line; do
     if otp_token_line "$line"; then
       printf '%s\n' "$otp_line_uri"
@@ -180,7 +180,7 @@ otp_find_line() {
 # Return 0
 # Print the new content on stdout, other lines (blank ones included) kept verbatim
 otp_replace_uri() {
-  local line out="" found=0 otp_line_prefix otp_line_uri
+  local line out="" found=0
   while IFS= read -r line; do
     if [[ $found -eq 0 ]] && otp_token_line "$line"; then
       line="$otp_line_prefix$2"
