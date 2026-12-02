@@ -26,7 +26,7 @@ install_share: install-man
 
 install-man: ${_manpages};
 
-${_manpages}: ${DESTDIR}${MANDIR}/%.1: share/man/%.1 Makefile
+${_manpages}: ${DESTDIR}${MANDIR}/%.1: share/man/%.1 GNUmakefile
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
