@@ -1,5 +1,6 @@
 
 MAKEFLAGS += --silent
+MAKEFLAGS += --warn-undefined-variables
 
 EXT ?= otp
 
