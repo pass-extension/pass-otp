@@ -42,14 +42,14 @@ TMP ?= /tmp/tests/pass-${EXT}
 PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
 T ::= $(sort $(wildcard tests/*.sh))
 export COVERAGE TMP
-tests: $(T)
+tests: ${T}
 	tests/results
-$(T):
-	$@ $(PASS_TEST_OPTS)
+${T}:
+	$@ ${PASS_TEST_OPTS}
 
 lint:
 	shellcheck --shell=bash ${EXT}.bash tests/commons tests/results tests/xclip tests/fake-* tests/*.sh
 
 check: lint tests
 
-.PHONY: install install_share install-man tests $(T) lint check
+.PHONY: install install_share install-man tests ${T} lint check
