@@ -1,4 +1,7 @@
 
+SHELL       ::= bash
+.SHELLFLAGS ::= -Eeuo pipefail -c
+
 MAKEFLAGS += --silent
 MAKEFLAGS += --warn-undefined-variables
 
