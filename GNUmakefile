@@ -14,7 +14,9 @@ MANDIR ?= ${prefix}/share/man
 mandir ?= ${MANDIR}
 SYSTEM_EXTENSION_DIR ?= ${libdir}/password-store/extensions
 BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
+bashcompdir ?= ${BASHCOMPDIR}
 ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
+zshcompdir ?= ${ZSHCOMPDIR}
 
 INSTALL ?= install
 INSTALL_DATA ?= ${INSTALL} -m 0644
@@ -28,8 +30,8 @@ all:
 	@echo 'To install it try "make install" instead.'
 
 install_share: install-man
-	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${BASHCOMPDIR}/pass-${EXT}'
-	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}'
+	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${bashcompdir}/pass-${EXT}'
+	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${zshcompdir}/_pass-${EXT}'
 
 install-man: ${_manpages};
 
