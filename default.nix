@@ -41,8 +41,8 @@ stdenv.mkDerivation {
   '';
 
   installFlags = [
-    "PREFIX=$(out)"
-    "BASHCOMPDIR=$(out)/share/bash-completions/completions"
+    "prefix=$(out)"
+    "bashcompdir=$(out)/share/bash-completions/completions"
   ];
 
   meta = with lib; {
