@@ -9,13 +9,15 @@ EXT ?= otp
 
 DESTDIR ?=
 
+MANDIR_ ::= share/man
+
 PREFIX ?= /usr/local
 prefix ?= ${PREFIX}
 LIBDIR ?= ${prefix}/lib
 libdir ?= ${LIBDIR}
 # $libexecdir should be $exec_prefix/libexec, but pass(1) uses $libdir.
 libexecdir ?= ${libdir}
-MANDIR ?= ${prefix}/share/man
+MANDIR ?= ${prefix}/${MANDIR_}
 mandir ?= ${MANDIR}
 SYSTEM_EXTENSION_DIR ?= ${libexecdir}/password-store/extensions
 BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
@@ -27,8 +29,8 @@ INSTALL ?= install
 INSTALL_DATA ?= ${INSTALL} -m 0644
 INSTALL_PROGRAM ?= ${INSTALL} -m 0755
 
-MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
-_manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
+MANPAGES ::= $(shell find ${MANDIR_}/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
+_manpages ::= $(patsubst ${MANDIR_}/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
 
 BASHCOMP ::= $(shell find share/bash-completion/completions/ | grep '/pass-${EXT}' | sort)
 _bashcomp ::= $(patsubst share/bash-completion/completions/%, ${DESTDIR}${bashcompdir}/%, ${BASHCOMP})
@@ -58,7 +60,7 @@ ${_zshcomp}: ${DESTDIR}${zshcompdir}/%: share/zsh/site-functions/% GNUmakefile
 .PHONY: install-man
 install-man: ${_manpages};
 
-${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 GNUmakefile
+${_manpages}: ${DESTDIR}${mandir}/%.1: ${MANDIR_}/%.1 GNUmakefile
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
