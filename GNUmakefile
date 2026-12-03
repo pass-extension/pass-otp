@@ -61,4 +61,7 @@ lint:
 
 check: lint tests;
 
+.PHONY: nothing
+nothing:;
+
 .PHONY: install install_share install-man tests ${T} lint check
