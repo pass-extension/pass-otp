@@ -14,6 +14,22 @@ MANDIR_ ::= ${DATAROOTDIR_}/man
 BASHCOMPDIR_ ::= ${DATAROOTDIR_}/bash-completion/completions
 ZSHCOMPDIR_ ::= ${DATAROOTDIR_}/zsh/site-functions
 
+ifdef PREFIX
+ $(warning 'PREFIX' is a deprecated alias for 'prefix'.)
+endif
+ifdef LIBDIR
+ $(warning 'LIBDIR' is a deprecated alias for 'libdir'.)
+endif
+ifdef MANDIR
+ $(warning 'MANDIR' is a deprecated alias for 'mandir'.)
+endif
+ifdef BASHCOMPDIR
+ $(warning 'BASHCOMPDIR' is a deprecated alias for 'bashcompdir'.)
+endif
+ifdef ZSHCOMPDIR
+ $(warning 'ZSHCOMPDIR' is a deprecated alias for 'zshcompdir'.)
+endif
+
 PREFIX ?= /usr/local
 prefix ?= ${PREFIX}
 LIBDIR ?= ${prefix}/lib
@@ -51,7 +67,8 @@ all:
 	@echo 'To install it try "make install" instead.'
 
 .PHONY: install_share
-install_share: install-share;
+install_share: install-share
+	$(warning 'install_share' is a deprecated alias for 'install-share'.)
 
 .PHONY: install-share
 install-share: install-man ${_bashcomp} ${_zshcomp};
