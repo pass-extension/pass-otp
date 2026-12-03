@@ -39,6 +39,7 @@ _zshcomp ::= $(patsubst share/zsh/site-functions/%, ${DESTDIR}${zshcompdir}/%, $
 LIBEXEC ::= ${EXT}.bash
 _libexec ::= ${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash
 
+.PHONY: all
 all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
