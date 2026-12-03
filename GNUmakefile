@@ -13,9 +13,11 @@ PREFIX ?= /usr/local
 prefix ?= ${PREFIX}
 LIBDIR ?= ${prefix}/lib
 libdir ?= ${LIBDIR}
+# $libexecdir should be $exec_prefix/libexec, but pass(1) uses $libdir.
+libexecdir ?= ${libdir}
 MANDIR ?= ${prefix}/share/man
 mandir ?= ${MANDIR}
-SYSTEM_EXTENSION_DIR ?= ${libdir}/password-store/extensions
+SYSTEM_EXTENSION_DIR ?= ${libexecdir}/password-store/extensions
 BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
 bashcompdir ?= ${BASHCOMPDIR}
 ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
