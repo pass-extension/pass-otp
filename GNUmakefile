@@ -11,6 +11,7 @@ prefix ?= ${PREFIX}
 LIBDIR ?= ${prefix}/lib
 libdir ?= ${LIBDIR}
 MANDIR ?= ${prefix}/share/man
+mandir ?= ${MANDIR}
 SYSTEM_EXTENSION_DIR ?= ${libdir}/password-store/extensions
 BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
 ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
@@ -20,7 +21,7 @@ INSTALL_DATA ?= ${INSTALL} -m 0644
 INSTALL_PROGRAM ?= ${INSTALL} -m 0755
 
 MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
-_manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${MANDIR}/%.1, ${MANPAGES})
+_manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
 
 all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
@@ -32,7 +33,7 @@ install_share: install-man
 
 install-man: ${_manpages};
 
-${_manpages}: ${DESTDIR}${MANDIR}/%.1: share/man/%.1 Makefile
+${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 Makefile
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
