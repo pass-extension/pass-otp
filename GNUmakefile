@@ -12,8 +12,9 @@ DESTDIR ?=
 PREFIX ?= /usr/local
 prefix ?= ${PREFIX}
 LIBDIR ?= ${prefix}/lib
+libdir ?= ${LIBDIR}
 MANDIR ?= ${prefix}/share/man
-SYSTEM_EXTENSION_DIR ?= ${LIBDIR}/password-store/extensions
+SYSTEM_EXTENSION_DIR ?= ${libdir}/password-store/extensions
 BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
 ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
 
