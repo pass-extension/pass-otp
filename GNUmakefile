@@ -28,13 +28,25 @@ INSTALL_PROGRAM ?= ${INSTALL} -m 0755
 MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
 _manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
 
+BASHCOMP ::= $(shell find share/bash-completion/completions/ | grep '/pass-${EXT}' | sort)
+_bashcomp ::= $(patsubst share/bash-completion/completions/%, ${DESTDIR}${bashcompdir}/%, ${BASHCOMP})
+
+ZSHCOMP ::= $(shell find share/zsh/site-functions/ | grep '/_pass-${EXT}' | sort)
+_zshcomp ::= $(patsubst share/zsh/site-functions/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
+
 all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
 
-install_share: install-man
-	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${bashcompdir}/pass-${EXT}'
-	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${zshcompdir}/_pass-${EXT}'
+install_share: install-man ${_bashcomp} ${_zshcomp};
+
+${_bashcomp}: ${DESTDIR}${bashcompdir}/%: share/bash-completion/completions/% GNUmakefile
+	$(info  INSTALL         $@)
+	${INSTALL_DATA} -D -T $< $@
+
+${_zshcomp}: ${DESTDIR}${zshcompdir}/%: share/zsh/site-functions/% GNUmakefile
+	$(info  INSTALL         $@)
+	${INSTALL_DATA} -D -T $< $@
 
 install-man: ${_manpages};
 
