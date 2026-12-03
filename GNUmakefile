@@ -36,6 +36,9 @@ _bashcomp ::= $(patsubst share/bash-completion/completions/%, ${DESTDIR}${bashco
 ZSHCOMP ::= $(shell find share/zsh/site-functions/ | grep '/_pass-${EXT}' | sort)
 _zshcomp ::= $(patsubst share/zsh/site-functions/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
 
+LIBEXEC ::= ${EXT}.bash
+_libexec ::= ${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash
+
 all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
@@ -57,8 +60,11 @@ ${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 GNUmakefile
 	${INSTALL_DATA} -D -T $< $@
 
 .PHONY: install-libexec
-install-libexec:
-	${INSTALL_PROGRAM} -D ${EXT}.bash '${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash'
+install-libexec: ${_libexec};
+
+${_libexec}: ${LIBEXEC} GNUmakefile
+	$(info  INSTALL         $@)
+	${INSTALL_PROGRAM} -D -T $< $@
 
 install: install_share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
