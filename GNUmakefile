@@ -12,6 +12,7 @@ DESTDIR ?=
 DATAROOTDIR_ ::= share
 MANDIR_ ::= ${DATAROOTDIR_}/man
 BASHCOMPDIR_ ::= ${DATAROOTDIR_}/bash-completion/completions
+ZSHCOMPDIR_ ::= ${DATAROOTDIR_}/zsh/site-functions
 
 PREFIX ?= /usr/local
 prefix ?= ${PREFIX}
@@ -24,7 +25,7 @@ mandir ?= ${MANDIR}
 SYSTEM_EXTENSION_DIR ?= ${libexecdir}/password-store/extensions
 BASHCOMPDIR ?= ${prefix}/${BASHCOMPDIR_}
 bashcompdir ?= ${BASHCOMPDIR}
-ZSHCOMPDIR ?= ${prefix}/${DATAROOTDIR_}/zsh/site-functions
+ZSHCOMPDIR ?= ${prefix}/${ZSHCOMPDIR_}
 zshcompdir ?= ${ZSHCOMPDIR}
 
 INSTALL ?= install
@@ -37,8 +38,8 @@ _manpages ::= $(patsubst ${MANDIR_}/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
 BASHCOMP ::= $(shell find ${BASHCOMPDIR_}/ | grep '/pass-${EXT}' | sort)
 _bashcomp ::= $(patsubst ${BASHCOMPDIR_}/%, ${DESTDIR}${bashcompdir}/%, ${BASHCOMP})
 
-ZSHCOMP ::= $(shell find ${DATAROOTDIR_}/zsh/site-functions/ | grep '/_pass-${EXT}' | sort)
-_zshcomp ::= $(patsubst ${DATAROOTDIR_}/zsh/site-functions/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
+ZSHCOMP ::= $(shell find ${ZSHCOMPDIR_}/ | grep '/_pass-${EXT}' | sort)
+_zshcomp ::= $(patsubst ${ZSHCOMPDIR_}/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
 
 LIBEXEC ::= ${EXT}.bash
 _libexec ::= ${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash
@@ -55,7 +56,7 @@ ${_bashcomp}: ${DESTDIR}${bashcompdir}/%: ${BASHCOMPDIR_}/% GNUmakefile
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
-${_zshcomp}: ${DESTDIR}${zshcompdir}/%: ${DATAROOTDIR_}/zsh/site-functions/% GNUmakefile
+${_zshcomp}: ${DESTDIR}${zshcompdir}/%: ${ZSHCOMPDIR_}/% GNUmakefile
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
