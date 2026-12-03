@@ -51,7 +51,10 @@ all:
 	@echo 'To install it try "make install" instead.'
 
 .PHONY: install_share
-install_share: install-man ${_bashcomp} ${_zshcomp};
+install_share: install-share;
+
+.PHONY: install-share
+install-share: install-man ${_bashcomp} ${_zshcomp};
 
 ${_bashcomp}: ${DESTDIR}${bashcompdir}/%: ${BASHCOMPDIR_}/% GNUmakefile
 	$(info  INSTALL         $@)
@@ -76,7 +79,7 @@ ${_libexec}: ${LIBEXEC} GNUmakefile
 	${INSTALL_PROGRAM} -D -T $< $@
 
 .PHONY: install
-install: install_share install-libexec
+install: install-share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
 
 COVERAGE ?= true
