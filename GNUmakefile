@@ -20,12 +20,13 @@ LIBDIR ?= ${prefix}/lib
 libdir ?= ${LIBDIR}
 # $libexecdir should be $exec_prefix/libexec, but pass(1) uses $libdir.
 libexecdir ?= ${libdir}
-MANDIR ?= ${prefix}/${MANDIR_}
+datarootdir ?= ${prefix}/share
+MANDIR ?= ${datarootdir}/man
 mandir ?= ${MANDIR}
 SYSTEM_EXTENSION_DIR ?= ${libexecdir}/password-store/extensions
-BASHCOMPDIR ?= ${prefix}/${BASHCOMPDIR_}
+BASHCOMPDIR ?= ${datarootdir}/bash-completion/completions
 bashcompdir ?= ${BASHCOMPDIR}
-ZSHCOMPDIR ?= ${prefix}/${ZSHCOMPDIR_}
+ZSHCOMPDIR ?= ${datarootdir}/zsh/site-functions
 zshcompdir ?= ${ZSHCOMPDIR}
 
 INSTALL ?= install
