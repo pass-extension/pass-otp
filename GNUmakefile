@@ -5,12 +5,14 @@ MAKEFLAGS += --warn-undefined-variables
 EXT ?= otp
 
 DESTDIR ?=
+
 PREFIX ?= /usr/local
-LIBDIR ?= ${PREFIX}/lib
-MANDIR ?= ${PREFIX}/share/man
+prefix ?= ${PREFIX}
+LIBDIR ?= ${prefix}/lib
+MANDIR ?= ${prefix}/share/man
 SYSTEM_EXTENSION_DIR ?= ${LIBDIR}/password-store/extensions
-BASHCOMPDIR ?= ${PREFIX}/share/bash-completion/completions
-ZSHCOMPDIR ?= ${PREFIX}/share/zsh/site-functions
+BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
+ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
 
 INSTALL ?= install
 INSTALL_DATA ?= ${INSTALL} -m 0644
