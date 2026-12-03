@@ -56,8 +56,11 @@ ${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 GNUmakefile
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
-install: install_share
+.PHONY: install-libexec
+install-libexec:
 	${INSTALL_PROGRAM} -D ${EXT}.bash '${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash'
+
+install: install_share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
 
 COVERAGE ?= true
