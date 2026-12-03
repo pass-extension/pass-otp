@@ -50,6 +50,6 @@ $(T):
 lint:
 	shellcheck --shell=bash ${EXT}.bash tests/commons tests/results tests/xclip tests/fake-* tests/*.sh
 
-check: lint tests
+check: lint tests;
 
 .PHONY: install install_share install-man tests $(T) lint check
