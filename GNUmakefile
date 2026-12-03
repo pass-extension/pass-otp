@@ -43,6 +43,7 @@ all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
 
+.PHONY: install_share
 install_share: install-man ${_bashcomp} ${_zshcomp};
 
 ${_bashcomp}: ${DESTDIR}${bashcompdir}/%: share/bash-completion/completions/% GNUmakefile
@@ -53,6 +54,7 @@ ${_zshcomp}: ${DESTDIR}${zshcompdir}/%: share/zsh/site-functions/% GNUmakefile
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
+.PHONY: install-man
 install-man: ${_manpages};
 
 ${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 GNUmakefile
@@ -66,6 +68,7 @@ ${_libexec}: ${LIBEXEC} GNUmakefile
 	$(info  INSTALL         $@)
 	${INSTALL_PROGRAM} -D -T $< $@
 
+.PHONY: install
 install: install_share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
 
@@ -74,17 +77,21 @@ TMP ?= /tmp/tests/pass-${EXT}
 PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
 T ::= $(sort $(wildcard tests/*.sh))
 export COVERAGE TMP
+
+.PHONY: tests
 tests: ${T}
 	tests/results
+
+.PHONY: ${T}
 ${T}:
 	$@ ${PASS_TEST_OPTS}
 
+.PHONY: lint
 lint:
 	shellcheck --shell=bash ${EXT}.bash tests/commons tests/results tests/xclip tests/fake-* tests/*.sh
 
+.PHONY: check
 check: lint tests;
 
 .PHONY: nothing
 nothing:;
-
-.PHONY: install install_share install-man tests ${T} lint check
