@@ -42,7 +42,6 @@ test_expect_success 'Shows the stored URI unchanged, quotes and backticks includ
     [[ $(_pass otp uri passfile) == "$uri" ]]
     '
 
-
 test_expect_success 'Copies the key URI to the clipboard' '
     uri="otpauth://totp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&issuer=Example"
 

@@ -15,6 +15,22 @@ jobs:
       - name: Shellcheck
         run: make lint
 
+  shfmt:
+    runs-on: ubuntu-26.04
+    steps:
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install shfmt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shfmt
+
+      - name: Check formatting
+        run: make fmt
+
   check:
     runs-on: ubuntu-26.04
     steps:
