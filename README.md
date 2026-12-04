@@ -231,7 +231,7 @@ brew install pass-otp  # or: sudo port install pass-otp
 ```sh
 git clone https://github.com/pass-extension/pass-otp/
 cd pass-otp
-sudo make install  # For OSX: make install PREFIX=$(brew --prefix)
+sudo make install  # For OSX: make install prefix=$(brew --prefix)
 ```
 
 To use with [passage], install into one of passage's extension directories:
