@@ -103,15 +103,16 @@ COVERAGE ?= true
 TMP ?= /tmp/tests/pass-${EXT}
 PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
 T ::= $(sort $(wildcard tests/*.sh))
+_T ::= $(patsubst %, test-%, ${T})
 export COVERAGE TMP
 
 .PHONY: tests
-tests: ${T}
+tests: ${_T}
 	tests/results
 
-.PHONY: ${T}
-${T}:
-	$@ ${PASS_TEST_OPTS}
+.PHONY: ${_T}
+${_T}: test-%: %
+	$< ${PASS_TEST_OPTS}
 
 SHELL_FILES ::= $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh)
 
