@@ -114,7 +114,7 @@ tests: ${_T}
 ${_T}: test-%: %
 	$< ${PASS_TEST_OPTS}
 
-SHELL_FILES ::= $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh)
+SHELL_FILES ::= $(sort $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh))
 
 .PHONY: lint-shellcheck
 lint-shellcheck:
