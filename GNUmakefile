@@ -87,9 +87,15 @@ tests: ${T}
 ${T}:
 	$@ ${PASS_TEST_OPTS}
 
+SHELL_FILES ::= ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh
+
 .PHONY: lint
 lint:
-	shellcheck --shell=bash ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh
+	shellcheck --shell=bash ${SHELL_FILES}
+
+.PHONY: fmt
+fmt:
+	shfmt --language-dialect bash -d ${SHELL_FILES}
 
 .PHONY: check
 check: lint tests;
