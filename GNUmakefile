@@ -1,37 +1,76 @@
 
+SHELL       ::= bash
+.SHELLFLAGS ::= -Eeuo pipefail -c
+
 MAKEFLAGS += --silent
+MAKEFLAGS += --warn-undefined-variables
 
 EXT ?= otp
+
+DESTDIR ?=
+
 PREFIX ?= /usr/local
-LIBDIR ?= ${PREFIX}/lib
-MANDIR ?= ${PREFIX}/share/man
-SYSTEM_EXTENSION_DIR ?= ${LIBDIR}/password-store/extensions
-BASHCOMPDIR ?= ${PREFIX}/share/bash-completion/completions
-ZSHCOMPDIR ?= ${PREFIX}/share/zsh/site-functions
+prefix ?= ${PREFIX}
+LIBDIR ?= ${prefix}/lib
+libdir ?= ${LIBDIR}
+# $libexecdir should be $exec_prefix/libexec, but pass(1) uses $libdir.
+libexecdir ?= ${libdir}
+MANDIR ?= ${prefix}/share/man
+mandir ?= ${MANDIR}
+SYSTEM_EXTENSION_DIR ?= ${libexecdir}/password-store/extensions
+BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
+bashcompdir ?= ${BASHCOMPDIR}
+ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
+zshcompdir ?= ${ZSHCOMPDIR}
 
 INSTALL ?= install
 INSTALL_DATA ?= ${INSTALL} -m 0644
 INSTALL_PROGRAM ?= ${INSTALL} -m 0755
 
 MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
-_manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${MANDIR}/%.1, ${MANPAGES})
+_manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
 
+BASHCOMP ::= $(shell find share/bash-completion/completions/ | grep '/pass-${EXT}' | sort)
+_bashcomp ::= $(patsubst share/bash-completion/completions/%, ${DESTDIR}${bashcompdir}/%, ${BASHCOMP})
+
+ZSHCOMP ::= $(shell find share/zsh/site-functions/ | grep '/_pass-${EXT}' | sort)
+_zshcomp ::= $(patsubst share/zsh/site-functions/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
+
+LIBEXEC ::= ${EXT}.bash
+_libexec ::= ${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash
+
+.PHONY: all
 all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
 
-install_share: install-man
-	${INSTALL_DATA} -D share/bash-completion/completions/pass-${EXT} '${DESTDIR}${BASHCOMPDIR}/pass-${EXT}'
-	${INSTALL_DATA} -D share/zsh/site-functions/_pass-${EXT} '${DESTDIR}${ZSHCOMPDIR}/_pass-${EXT}'
+.PHONY: install_share
+install_share: install-man ${_bashcomp} ${_zshcomp};
 
+${_bashcomp}: ${DESTDIR}${bashcompdir}/%: share/bash-completion/completions/% GNUmakefile
+	$(info  INSTALL         $@)
+	${INSTALL_DATA} -D -T $< $@
+
+${_zshcomp}: ${DESTDIR}${zshcompdir}/%: share/zsh/site-functions/% GNUmakefile
+	$(info  INSTALL         $@)
+	${INSTALL_DATA} -D -T $< $@
+
+.PHONY: install-man
 install-man: ${_manpages};
 
-${_manpages}: ${DESTDIR}${MANDIR}/%.1: share/man/%.1 GNUmakefile
+${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 GNUmakefile
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
-install: install_share
-	${INSTALL_PROGRAM} -D ${EXT}.bash '${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash'
+.PHONY: install-libexec
+install-libexec: ${_libexec};
+
+${_libexec}: ${LIBEXEC} GNUmakefile
+	$(info  INSTALL         $@)
+	${INSTALL_PROGRAM} -D -T $< $@
+
+.PHONY: install
+install: install_share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
 
 COVERAGE ?= true
@@ -39,14 +78,21 @@ TMP ?= /tmp/tests/pass-${EXT}
 PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
 T ::= $(sort $(wildcard tests/*.sh))
 export COVERAGE TMP
-tests: $(T)
-	tests/results
-$(T):
-	$@ $(PASS_TEST_OPTS)
 
+.PHONY: tests
+tests: ${T}
+	tests/results
+
+.PHONY: ${T}
+${T}:
+	$@ ${PASS_TEST_OPTS}
+
+.PHONY: lint
 lint:
 	shellcheck --shell=bash ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh
 
-check: lint tests
+.PHONY: check
+check: lint tests;
 
-.PHONY: install install_share install-man tests $(T) lint check
+.PHONY: nothing
+nothing:;
