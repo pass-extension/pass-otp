@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
-# pass extensions - Password Store Extensions (https://www.pass-extension.org)
+# pass extensions - Password Store Extensions (https://pass-extension.org)
 # Copyright (C) 2017-2026 Alexandre PUJOL <alexandre@pujol.io>.
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# This file should be sourced by all test-scripts
+# This file should be sourced by all test-scripts. It is the same in all the
+# pass extensions, extension specific setup goes in ./extension.
 #
 # This scripts sets the following:
 #   $PASS	Full path to password-store script to test
 #   $GPG	Name of gpg executable
-#   $KEY{1..5}	GPG key ids of testing keys
+#   $KEY{1..4}	GPG key ids of testing keys
 #   $TESTS_HOME	This folder
+#   $PROJECT_HOME	The extension folder
+#   $KCOV_CMD	kcov command line, empty when $COVERAGE is not true
 #   _pass	Run pass, under kcov when $COVERAGE is true
+#   _pass_git_init	Initialise git in the current password store
 #
 
 # shellcheck disable=SC1091,SC2016,SC2034
@@ -25,19 +29,20 @@ PASS="$(command -v pass)"
 GPG="$(command -v gpg)"
 [[ -e "$PASS" ]] || _die "Could not find pass command"
 [[ -e "$GPG" ]] || _die "Could not find gpg command"
+
+KCOV_CMD=()
 if [[ "$COVERAGE" == true ]]; then
 	KCOV="$(command -v kcov)"
 	[[ -e "$KCOV" ]] || _die "Could not find kcov command"
 	mkdir -p "$TMP"
-	_pass() {
-		"$KCOV" --bash-dont-parse-binary-dir \
-			--exclude-line="esac done,clip${KCOV_EXCLUDE_LINES:+,$KCOV_EXCLUDE_LINES}" \
-			--include-path="$PROJECT_HOME" --exclude-path="$TESTS_HOME" \
-			"$TMP/$(basename "$0")" "$PASS" "${@}"
-	}
-else
-	_pass() { "$PASS" "${@}"; }
+	KCOV_CMD=(
+		"$KCOV" --bash-dont-parse-binary-dir
+		--exclude-line="esac done,done < <(printf,clip${KCOV_EXCLUDE_LINES:+,$KCOV_EXCLUDE_LINES}"
+		--include-path="$PROJECT_HOME" --exclude-path="$TESTS_HOME"
+		"$TMP/$(basename "$0")"
+	)
 fi
+_pass() { "${KCOV_CMD[@]}" "$PASS" "${@}"; }
 
 # sharness config
 export SHARNESS_TEST_DIRECTORY="$TESTS_HOME"
@@ -64,6 +69,7 @@ unset EDITOR
 
 export PASSWORD_STORE_ENABLE_EXTENSIONS=true
 export PASSWORD_STORE_EXTENSIONS_DIR="$PROJECT_HOME"
+export PATH="$TESTS_HOME:$PATH"
 
 # GnuPG config
 unset GPG_AGENT_INFO
@@ -77,42 +83,15 @@ export KEY_PUBLIC="6E2AA5413833357EF9CA5F16D1F2750C5B995BE4"
 export KEY_INVALID="8BEB79760D3D8748267E27F5416BFF9987DB13AF"
 chmod 700 "$GNUPGHOME"
 
-# Extension specific
-
-EXPECT="$(command -v expect)"
-OATHTOOL="$(command -v oathtool)"
-[[ -e "$EXPECT" ]] || _die "Could not find expect command"
-[[ -e "$OATHTOOL" ]] || _die "Could not find oathtool command"
-export OATHTOOL
-
-if [[ "$COVERAGE" == true ]]; then
-	PASS_SPAWN="{$KCOV} --bash-dont-parse-binary-dir {--exclude-line=esac done,clip${KCOV_EXCLUDE_LINES:+,$KCOV_EXCLUDE_LINES}}"
-	PASS_SPAWN+=" {--include-path=$PROJECT_HOME} {--exclude-path=$TESTS_HOME} {$TMP/$(basename "$0")} {$PASS}"
-else
-	PASS_SPAWN="{$PASS}"
-fi
-
-export PATH="$TESTS_HOME:$PATH"
-export FAKE_CLIPBOARD="$SHARNESS_TRASH_DIRECTORY/clipboard"
-
-export FAKE_OTPTOOL_LOG="$SHARNESS_TRASH_DIRECTORY/otptool.log"
-command -v otptool >/dev/null || test_set_prereq NO_OTPTOOL
-export PASSWORD_STORE_DIR="$SHARNESS_TRASH_DIRECTORY/test-store"
-export GIT_DIR="$PASSWORD_STORE_DIR/.git"
-export GIT_WORK_TREE="$PASSWORD_STORE_DIR"
+# Git config: ignore the user and system git config (signing, hooks...)
 export GIT_CONFIG_GLOBAL=/dev/null
-export GIT_CONFIG_NOSYSTEM=1 # ignore the user git config
+export GIT_CONFIG_NOSYSTEM=1
 
-test_pass_init() {
-	rm -rf "$PASSWORD_STORE_DIR"
-	_pass init "$KEY1" "$KEY2" "$KEY3" "$KEY4"
-}
-
-test_pass_git_init() {
-	test_pass_init &&
-		_pass git init &&
+_pass_git_init() {
+	_pass git init &&
 		_pass git config user.email "Pass-Automated-Testing-Suite@zx2c4.com" &&
 		_pass git config user.name "Pass Automated Testing Suite"
 }
 
-command -v qrencode >/dev/null && test_set_prereq QRENCODE
+# Extension specific
+[[ ! -f "$TESTS_HOME/extension" ]] || source "$TESTS_HOME/extension"

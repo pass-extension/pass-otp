@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pass extensions - Password Store Extensions (https://www.pass-extension.org)
+# pass extensions - Password Store Extensions (https://pass-extension.org)
 # Copyright (C) 2008-2012 Git project
 # Copyright (C) 2017-2026 Alexandre PUJOL <alexandre@pujol.io>.
 # SPDX-License-Identifier: GPL-2.0-or-later
@@ -14,7 +14,8 @@ if [[ "$COVERAGE" == true ]]; then
 	[[ -e "$KCOV" ]] || _die "Could not find kcov command"
 	mapfile -t COVERED < <(find "$TMP" -mindepth 1 -maxdepth 1 -type d -name '*.sh')
 	[[ ${#COVERED[@]} -gt 0 ]] || _die "No coverage data found in $TMP"
-	"$KCOV" --merge "$TMP/kcov" "${COVERED[@]}"
+	"$KCOV" --merge --exclude-line="esac done,done < <(printf,clip${KCOV_EXCLUDE_LINES:+,$KCOV_EXCLUDE_LINES}" \
+		"$TMP/kcov" "${COVERED[@]}"
 	covered="$(jq -r '.percent_covered' "$TMP/kcov/kcov-merged/coverage.json")"
 	printf "%s: %s%%\n" coverage "$covered"
 fi

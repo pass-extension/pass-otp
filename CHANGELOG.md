@@ -48,7 +48,7 @@ Version 1.0.0 *(2017-03-20)*
    support and are obviated by key URIs.
 
  * **Drop support for the 0.1.0 OTP passfile format.** Please see the
-   [Migrating from pass-otp 0.1.0](https://github.com/tadfisher/pass-otp/blob/v1.0.0/README.md#migrating-from-pass-otp-01)
+   [Migrating from pass-otp 0.1.0](https://github.com/pass-extension/pass-otp/blob/v1.0.0/README.md#migrating-from-pass-otp-01)
    section of the README for advice on migrating your OTP passfiles from the
    previous version.
 

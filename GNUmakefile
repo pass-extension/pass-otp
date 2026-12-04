@@ -89,7 +89,7 @@ ${T}:
 
 .PHONY: lint
 lint:
-	shellcheck --shell=bash ${EXT}.bash tests/commons tests/results tests/xclip tests/fake-* tests/*.sh
+	shellcheck --shell=bash ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh
 
 .PHONY: check
 check: lint tests;

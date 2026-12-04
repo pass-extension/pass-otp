@@ -47,7 +47,7 @@ stdenv.mkDerivation {
 
   meta = with lib; {
     description = "A pass extension for managing one-time-password (OTP) tokens";
-    homepage = "https://github.com/tadfisher/pass-otp";
+    homepage = "https://github.com/pass-extension/pass-otp";
     license = licenses.gpl3Plus;
     maintainers = with maintainers; [ tadfisher ];
     platforms = platforms.unix;
