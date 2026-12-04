@@ -115,9 +115,12 @@ ${T}:
 
 SHELL_FILES ::= $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh)
 
-.PHONY: lint
-lint:
+.PHONY: lint-shellcheck
+lint-shellcheck:
 	shellcheck --shell=bash ${SHELL_FILES}
+
+.PHONY: lint
+lint: lint-shellcheck;
 
 .PHONY: fmt
 fmt:
