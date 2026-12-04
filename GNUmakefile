@@ -7,6 +7,8 @@ MAKEFLAGS += --warn-undefined-variables
 
 EXT ?= otp
 
+builddir ?= .tmp
+
 DESTDIR ?=
 
 DATAROOTDIR_ ::= share
