@@ -292,15 +292,18 @@ cmd_otp_insert() {
   opts="$($GETOPT -o fesi:a:p: -l force,echo,secret,issuer:,account:,path: -n "$PROGRAM" -- "$@")"
   local err=$?
   eval set -- "$opts"
-  while true; do case $1 in
-    -f|--force) force=1; shift ;;
-    -e|--echo) echo=1; shift ;;
-    -s|--secret) from_secret=1; shift;;
-    -i|--issuer) issuer=$2; shift; shift;;
-    -a|--account) account=$2;  shift; shift;;
-    -p|--path) path_prefix=$2;  shift; shift;;
-    --) shift; break ;;
-  esac done
+  while true; do
+    case $1 in
+      -f|--force) force=1;;
+      -e|--echo) echo=1;;
+      -s|--secret) from_secret=1;;
+      -i|--issuer) issuer=$2; shift;;
+      -a|--account) account=$2; shift;;
+      -p|--path) path_prefix=$2; shift;;
+      --) shift; break ;;
+    esac
+    shift
+  done
 
   [[ $err -ne 0 || $# -gt 1 ]] && die "Usage: $PROGRAM $COMMAND insert [--force,-f] [--echo,-e] [--secret, -s] [--issuer,-i issuer] [--account,-a account] [--path,-p path-name | pass-name]"
   [[ -n "$path_prefix" && $# -eq 1 ]] && die "Error: --path only applies to the path built from the URI label, not to a pass-name."
@@ -345,14 +348,17 @@ cmd_otp_append() {
   opts="$($GETOPT -o fesi:a: -l force,echo,secret,issuer:,account: -n "$PROGRAM" -- "$@")"
   local err=$?
   eval set -- "$opts"
-  while true; do case $1 in
-    -f|--force) force=1; shift ;;
-    -e|--echo) echo=1; shift ;;
-    -s|--secret) from_secret=1; shift;;
-    -i|--issuer) issuer=$2; shift; shift;;
-    -a|--account) account=$2;  shift; shift;;
-    --) shift; break ;;
-  esac done
+  while true; do
+    case $1 in
+      -f|--force) force=1;;
+      -e|--echo) echo=1;;
+      -s|--secret) from_secret=1;;
+      -i|--issuer) issuer=$2; shift;;
+      -a|--account) account=$2; shift;;
+      --) shift; break;;
+    esac
+    shift
+  done
 
   [[ $err -ne 0 || $# -ne 1 ]] && die "Usage: $PROGRAM $COMMAND append [--force,-f] [--echo,-e] [--secret, -s] [--issuer,-i issuer] [--account,-a account] pass-name"
 
@@ -397,11 +403,14 @@ cmd_otp_code() {
   opts="$($GETOPT -o cq -l clip,quiet -n "$PROGRAM" -- "$@")"
   local err=$?
   eval set -- "$opts"
-  while true; do case $1 in
-    -c|--clip) clip=1; shift ;;
-    -q|--quiet) quiet=1; shift ;;
-    --) shift; break ;;
-  esac done
+  while true; do
+    case $1 in
+      -c|--clip) clip=1;;
+      -q|--quiet) quiet=1;;
+      --) shift; break ;;
+    esac
+    shift
+  done
 
   [[ $err -ne 0 || $# -ne 1 ]] && die "Usage: $PROGRAM $COMMAND [--clip,-c] [--quiet,-q] pass-name"
 
@@ -467,11 +476,14 @@ cmd_otp_uri() {
   opts="$($GETOPT -o cq -l clip,qrcode -n "$PROGRAM" -- "$@")"
   local err=$?
   eval set -- "$opts"
-  while true; do case $1 in
-    -q|--qrcode) qrcode=1; shift ;;
-    -c|--clip) clip=1; shift ;;
-    --) shift; break ;;
-  esac done
+  while true; do
+    case $1 in
+      -q|--qrcode) qrcode=1;;
+      -c|--clip) clip=1;;
+      --) shift; break ;;
+    esac
+    shift
+  done
 
   [[ $err -ne 0 || $# -ne 1 ]] && die "Usage: $PROGRAM $COMMAND uri [--clip,-c | --qrcode,-q] pass-name"
 
