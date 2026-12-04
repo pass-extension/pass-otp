@@ -288,7 +288,6 @@ test_expect_success 'Fails for an unknown option' '
     test_must_fail _pass otp insert --bogus passfile <<< "otpauth://totp/a?secret=JBSWY3DPEHPK3PXP"
     '
 
-
 test_expect_success 'Fails when the retyped URI does not match' '
     uri="otpauth://totp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&issuer=Example"
 
