@@ -68,6 +68,8 @@ all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
 
+.SECONDEXPANSION:
+
 .PHONY: install_share
 install_share: install-share
 	$(warning 'install_share' is a deprecated alias for 'install-share'.)
@@ -117,16 +119,25 @@ ${_T}: test-%: %
 	$< ${PASS_TEST_OPTS}
 
 SHELL_FILES ::= $(sort $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh))
+_LINT_SHELLCHECK ::= $(patsubst %, ${builddir}/%.lint-shellcheck.touch, ${SHELL_FILES})
+
+${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % GNUmakefile | $${@D}/
+	$(info SHELLCHECK	$@)
+	shellcheck --shell=bash $<
+	touch $@
 
 .PHONY: lint-shellcheck
-lint-shellcheck:
-	shellcheck --shell=bash ${SHELL_FILES}
+lint-shellcheck: ${_LINT_SHELLCHECK};
 
 .PHONY: lint
 lint: lint-shellcheck;
 
 .PHONY: check
 check: lint tests;
+
+%/:
+	$(info MKDIR		$@)
+	mkdir -p $@
 
 .PHONY: nothing
 nothing:;
