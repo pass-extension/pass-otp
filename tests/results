@@ -30,11 +30,14 @@ for file in tests/test-results/*.counts; do
 	while read -r type value; do
 		case $type in
 		'')
-			continue ;;
+			continue
+			;;
 		fixed)
-			fixed=$((fixed + value)) ;;
+			fixed=$((fixed + value))
+			;;
 		success)
-			success=$((success + value)) ;;
+			success=$((success + value))
+			;;
 		failed)
 			failed=$((failed + value))
 			if test "$value" != 0; then
@@ -43,9 +46,11 @@ for file in tests/test-results/*.counts; do
 			fi
 			;;
 		broken)
-			broken=$((broken + value)) ;;
+			broken=$((broken + value))
+			;;
 		total)
-			total=$((total + value)) ;;
+			total=$((total + value))
+			;;
 		esac
 	done <"$file"
 done
