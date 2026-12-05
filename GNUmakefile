@@ -131,7 +131,7 @@ ${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % GNUmakefile | $${@D}
 
 ${_LINT_SHFMT}: ${builddir}/%.lint-shfmt.touch: % GNUmakefile | $${@D}/
 	$(info SHFMT		$@)
-	shfmt --language-dialect=bash -d ${SHFMTFLAGS} $<
+	shfmt --language-dialect=bash -d ${SHFMTFLAGS} $< >&2
 	touch $@
 
 .PHONY: lint-shellcheck
