@@ -3,7 +3,7 @@ name: Ubuntu
 on: [push, pull_request, workflow_dispatch]
 
 jobs:
-  lint:
+  lint-shellcheck:
     runs-on: ubuntu-26.04
     steps:
 
@@ -13,7 +13,7 @@ jobs:
           persist-credentials: false
 
       - name: Shellcheck
-        run: make lint
+        run: make lint-shellcheck
 
   shfmt:
     runs-on: ubuntu-26.04
