@@ -7,7 +7,32 @@ MAKEFLAGS += --warn-undefined-variables
 
 EXT ?= otp
 
+builddir ?= .tmp
+
+SHFMTFLAGS ?=
+
 DESTDIR ?=
+
+DATAROOTDIR_ ::= share
+MANDIR_ ::= ${DATAROOTDIR_}/man
+BASHCOMPDIR_ ::= ${DATAROOTDIR_}/bash-completion/completions
+ZSHCOMPDIR_ ::= ${DATAROOTDIR_}/zsh/site-functions
+
+ifdef PREFIX
+ $(warning 'PREFIX' is a deprecated alias for 'prefix'.)
+endif
+ifdef LIBDIR
+ $(warning 'LIBDIR' is a deprecated alias for 'libdir'.)
+endif
+ifdef MANDIR
+ $(warning 'MANDIR' is a deprecated alias for 'mandir'.)
+endif
+ifdef BASHCOMPDIR
+ $(warning 'BASHCOMPDIR' is a deprecated alias for 'bashcompdir'.)
+endif
+ifdef ZSHCOMPDIR
+ $(warning 'ZSHCOMPDIR' is a deprecated alias for 'zshcompdir'.)
+endif
 
 PREFIX ?= /usr/local
 prefix ?= ${PREFIX}
@@ -15,26 +40,27 @@ LIBDIR ?= ${prefix}/lib
 libdir ?= ${LIBDIR}
 # $libexecdir should be $exec_prefix/libexec, but pass(1) uses $libdir.
 libexecdir ?= ${libdir}
-MANDIR ?= ${prefix}/share/man
+datarootdir ?= ${prefix}/share
+MANDIR ?= ${datarootdir}/man
 mandir ?= ${MANDIR}
 SYSTEM_EXTENSION_DIR ?= ${libexecdir}/password-store/extensions
-BASHCOMPDIR ?= ${prefix}/share/bash-completion/completions
+BASHCOMPDIR ?= ${datarootdir}/bash-completion/completions
 bashcompdir ?= ${BASHCOMPDIR}
-ZSHCOMPDIR ?= ${prefix}/share/zsh/site-functions
+ZSHCOMPDIR ?= ${datarootdir}/zsh/site-functions
 zshcompdir ?= ${ZSHCOMPDIR}
 
 INSTALL ?= install
 INSTALL_DATA ?= ${INSTALL} -m 0644
 INSTALL_PROGRAM ?= ${INSTALL} -m 0755
 
-MANPAGES ::= $(shell find share/man/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
-_manpages ::= $(patsubst share/man/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
+MANPAGES ::= $(shell find ${MANDIR_}/* -type f | grep '/pass-${EXT}.*\.1$$' | sort)
+_manpages ::= $(patsubst ${MANDIR_}/%.1, ${DESTDIR}${mandir}/%.1, ${MANPAGES})
 
-BASHCOMP ::= $(shell find share/bash-completion/completions/ | grep '/pass-${EXT}' | sort)
-_bashcomp ::= $(patsubst share/bash-completion/completions/%, ${DESTDIR}${bashcompdir}/%, ${BASHCOMP})
+BASHCOMP ::= $(shell find ${BASHCOMPDIR_}/ | grep '/pass-${EXT}' | sort)
+_bashcomp ::= $(patsubst ${BASHCOMPDIR_}/%, ${DESTDIR}${bashcompdir}/%, ${BASHCOMP})
 
-ZSHCOMP ::= $(shell find share/zsh/site-functions/ | grep '/_pass-${EXT}' | sort)
-_zshcomp ::= $(patsubst share/zsh/site-functions/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
+ZSHCOMP ::= $(shell find ${ZSHCOMPDIR_}/ | grep '/_pass-${EXT}' | sort)
+_zshcomp ::= $(patsubst ${ZSHCOMPDIR_}/%, ${DESTDIR}${zshcompdir}/%, ${ZSHCOMP})
 
 LIBEXEC ::= ${EXT}.bash
 _libexec ::= ${DESTDIR}${SYSTEM_EXTENSION_DIR}/${EXT}.bash
@@ -44,21 +70,27 @@ all:
 	@echo 'pass-${EXT} is a shell script and does not need compilation, it can be simply executed.'
 	@echo 'To install it try "make install" instead.'
 
-.PHONY: install_share
-install_share: install-man ${_bashcomp} ${_zshcomp};
+.SECONDEXPANSION:
 
-${_bashcomp}: ${DESTDIR}${bashcompdir}/%: share/bash-completion/completions/% GNUmakefile
+.PHONY: install_share
+install_share: install-share
+	$(warning 'install_share' is a deprecated alias for 'install-share'.)
+
+.PHONY: install-share
+install-share: install-man ${_bashcomp} ${_zshcomp};
+
+${_bashcomp}: ${DESTDIR}${bashcompdir}/%: ${BASHCOMPDIR_}/% GNUmakefile
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
-${_zshcomp}: ${DESTDIR}${zshcompdir}/%: share/zsh/site-functions/% GNUmakefile
+${_zshcomp}: ${DESTDIR}${zshcompdir}/%: ${ZSHCOMPDIR_}/% GNUmakefile
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
 .PHONY: install-man
 install-man: ${_manpages};
 
-${_manpages}: ${DESTDIR}${mandir}/%.1: share/man/%.1 GNUmakefile
+${_manpages}: ${DESTDIR}${mandir}/%.1: ${MANDIR_}/%.1 GNUmakefile
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
@@ -70,29 +102,53 @@ ${_libexec}: ${LIBEXEC} GNUmakefile
 	${INSTALL_PROGRAM} -D -T $< $@
 
 .PHONY: install
-install: install_share install-libexec
+install: install-share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
 
 COVERAGE ?= true
 TMP ?= /tmp/tests/pass-${EXT}
 PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
 T ::= $(sort $(wildcard tests/*.sh))
+_T ::= $(patsubst %, test-%, ${T})
 export COVERAGE TMP
 
 .PHONY: tests
-tests: ${T}
+tests: ${_T}
 	tests/results
 
-.PHONY: ${T}
-${T}:
-	$@ ${PASS_TEST_OPTS}
+.PHONY: ${_T}
+${_T}: test-%: %
+	$< ${PASS_TEST_OPTS}
+
+SHELL_FILES ::= $(sort $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh))
+_LINT_SHELLCHECK ::= $(patsubst %, ${builddir}/%.lint-shellcheck.touch, ${SHELL_FILES})
+_LINT_SHFMT ::= $(patsubst %, ${builddir}/%.lint-shfmt.touch, ${SHELL_FILES})
+
+${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % GNUmakefile | $${@D}/
+	$(info SHELLCHECK	$@)
+	shellcheck --shell=bash $<
+	touch $@
+
+${_LINT_SHFMT}: ${builddir}/%.lint-shfmt.touch: % GNUmakefile | $${@D}/
+	$(info SHFMT		$@)
+	shfmt --language-dialect=bash -d ${SHFMTFLAGS} $< >&2
+	touch $@
+
+.PHONY: lint-shellcheck
+lint-shellcheck: ${_LINT_SHELLCHECK};
+
+.PHONY: lint-shfmt
+lint-shfmt: ${_LINT_SHFMT};
 
 .PHONY: lint
-lint:
-	shellcheck --shell=bash ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh
+lint: lint-shellcheck lint-shfmt;
 
 .PHONY: check
 check: lint tests;
+
+%/:
+	$(info MKDIR		$@)
+	mkdir -p $@
 
 .PHONY: nothing
 nothing:;
