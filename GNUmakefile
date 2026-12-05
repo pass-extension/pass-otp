@@ -9,6 +9,8 @@ EXT ?= otp
 
 builddir ?= .tmp
 
+SHFMTFLAGS ?=
+
 DESTDIR ?=
 
 DATAROOTDIR_ ::= share
@@ -129,7 +131,7 @@ ${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % GNUmakefile | $${@D}
 
 ${_LINT_SHFMT}: ${builddir}/%.lint-shfmt.touch: % GNUmakefile | $${@D}/
 	$(info SHFMT		$@)
-	shfmt --language-dialect=bash -d $<
+	shfmt --language-dialect=bash -d ${SHFMTFLAGS} $<
 	touch $@
 
 .PHONY: lint-shellcheck
