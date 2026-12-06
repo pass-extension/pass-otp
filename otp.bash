@@ -86,7 +86,6 @@ otp_parse_uri() {
 			period) otp_period=${BASH_REMATCH[2]} ;;
 			counter) otp_counter=${BASH_REMATCH[2]} ;;
 			issuer) otp_issuer=$(urldecode "${BASH_REMATCH[2]//+/ }") ;; # '+' is a space in a query
-			*) ;;
 			esac
 		fi
 	done
