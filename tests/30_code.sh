@@ -39,6 +39,14 @@ test_expect_success 'Generates TOTP code with algorithm, digits and period' '
     test_totp passfile --base32 --totp=sha256 --digits=8 --time-step-size=60s JBSWY3DPEHPK3PXP
     '
 
+test_expect_success 'Ignores unknown URI parameters' '
+    uri="otpauth://totp/Example:alice@google.com?image=https%3A%2F%2Fexample.com%2Flogo.png&secret=JBSWY3DPEHPK3PXP&digits=8&color=red"
+
+    test_pass_init &&
+    _pass otp insert passfile <<< "$uri" &&
+    test_totp passfile --base32 --totp --digits=8 JBSWY3DPEHPK3PXP
+    '
+
 test_expect_success 'Generates HOTP code and increments counter' '
     uri="otpauth://hotp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&counter=10&issuer=Example"
     inc="otpauth://hotp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&counter=11&issuer=Example"
