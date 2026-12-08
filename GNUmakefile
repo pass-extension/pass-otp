@@ -130,10 +130,10 @@ ${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % GNUmakefile | $${@D}
 lint-shellcheck: ${_LINT_SHELLCHECK};
 
 .PHONY: lint
-lint: lint-shellcheck;
+lint: lint-shellcheck lint-shfmt;
 
-.PHONY: fmt
-fmt:
+.PHONY: lint-shfmt
+lint-shfmt:
 	shfmt --language-dialect bash -d ${SHELL_FILES}
 
 .PHONY: check
@@ -145,3 +145,6 @@ check: lint tests;
 
 .PHONY: nothing
 nothing:;
+
+.PHONY: fmt
+fmt: lint-shfmt;
