@@ -134,7 +134,7 @@ lint: lint-shellcheck lint-shfmt;
 
 .PHONY: lint-shfmt
 lint-shfmt:
-	shfmt --language-dialect bash -d ${SHELL_FILES}
+	shfmt --language-dialect=bash -d ${SHELL_FILES}
 
 .PHONY: check
 check: lint tests;
