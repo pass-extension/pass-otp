@@ -155,3 +155,5 @@ nothing:;
 
 .PHONY: fmt
 fmt: lint-shfmt;
+
+GNUmakefile::;
