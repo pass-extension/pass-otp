@@ -106,9 +106,10 @@ ${_libexec}: ${LIBEXEC} GNUmakefile
 install: install-share install-libexec
 	@echo 'pass-${EXT} is installed successfully'
 
+BUILDTMPDIR ::= $(shell mktemp --tmpdir -u 'tests.pass-${EXT}.XXXXXXXXXX')
+TMP ?= ${BUILDTMPDIR}/tests
 COVERAGE ?= true
-TMP ?= /tmp/tests/pass-${EXT}
-PASS_TEST_OPTS ?= --verbose --immediate --root=/tmp/sharness
+PASS_TEST_OPTS ?= --verbose --immediate --root=${BUILDTMPDIR}/sharness
 T ::= $(sort $(wildcard tests/*.sh))
 _T ::= $(patsubst %, test-%, ${T})
 export COVERAGE TMP
@@ -118,7 +119,7 @@ tests: ${_T}
 	tests/results
 
 .PHONY: ${_T}
-${_T}: test-%: %
+${_T}: test-%: % | ${TMP}/ ${BUILDTMPDIR}/sharness/
 	$< ${PASS_TEST_OPTS}
 
 SHELL_FILES ::= $(sort $(wildcard ${EXT}.bash tests/commons tests/extension tests/results tests/xclip tests/fake-* tests/*.sh))
