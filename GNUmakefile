@@ -2,6 +2,7 @@
 SHELL       ::= bash
 .SHELLFLAGS ::= -Eeuo pipefail -c
 
+MAKEFLAGS += --no-builtin-rules
 MAKEFLAGS += --silent
 MAKEFLAGS += --warn-undefined-variables
 
