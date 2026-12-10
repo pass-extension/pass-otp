@@ -33,13 +33,12 @@ tests:
   before_script:
     - pacman -Syu --noconfirm --noprogressbar make grep pass git oath-toolkit expect diffutils qrencode jq kcov
   script:
-    - make tests COVERAGE=true TMP=/tmp/tests/pass-otp
-    - mv /tmp/tests/pass-otp/kcov kcov/
+    - make tests COVERAGE=true TMP=tmp
   coverage: '/^coverage: (\d+(?:\.\d+)?)%/'
   artifacts:
     expire_in: 2 days
     paths:
-      - kcov/
+      - tmp/kcov/
 
 # Distribution tests
 
@@ -74,7 +73,7 @@ pages:
   dependencies:
     - tests
   script:
-    - mv kcov/ public/
+    - mv tmp/kcov/ public/
   artifacts:
     expire_in: 2 days
     paths:
