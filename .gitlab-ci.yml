@@ -33,7 +33,7 @@ tests:
   before_script:
     - pacman -Syu --noconfirm --noprogressbar make grep pass git oath-toolkit expect diffutils qrencode jq kcov
   script:
-    - make tests COVERAGE=true
+    - make tests COVERAGE=true TMP=/tmp/tests/pass-otp
     - mv /tmp/tests/pass-otp/kcov kcov/
   coverage: '/^coverage: (\d+(?:\.\d+)?)%/'
   artifacts:
