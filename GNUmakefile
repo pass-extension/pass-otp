@@ -108,6 +108,7 @@ install: install-share install-libexec
 
 BUILDTMPDIR ::= $(shell mktemp --tmpdir -u 'tests.pass-${EXT}.XXXXXXXXXX')
 TMP ?= ${BUILDTMPDIR}/tests
+TMP ::= $(abspath ${TMP})
 COVERAGE ?= true
 PASS_TEST_OPTS ?= --verbose --immediate --root=${BUILDTMPDIR}/sharness
 T ::= $(sort $(wildcard tests/*.sh))
