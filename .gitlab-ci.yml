@@ -33,7 +33,7 @@ tests:
   before_script:
     - pacman -Syu --noconfirm --noprogressbar make grep pass git oath-toolkit expect diffutils qrencode jq kcov
   script:
-    - make tests COVERAGE=true TMP=tmp
+    - make tests COVERAGE=true TMP="$CI_PROJECT_DIR/tmp"
   coverage: '/^coverage: (\d+(?:\.\d+)?)%/'
   artifacts:
     expire_in: 2 days
