@@ -158,4 +158,54 @@ nothing:;
 .PHONY: fmt
 fmt: lint-shfmt;
 
+CURRENT_VERSION = $(shell sed -n 's/^readonly EXTENSION_VERSION="\(.*\)"$$/\1/p' ${EXT}.bash)
+NEW_VERSION ?= $(shell echo '${CURRENT_VERSION}' | awk -F. '{ print $$1 "." $$2 + 1 ".0" }')
+GPGKEY ?= 06A26D531D56C42D66805049C5469996F0DF68EC
+REPO ?= pass-extension/pass-${EXT}
+pkgdest ?= .pkg/release
+_tarball = ${pkgdest}/pass-${EXT}-${CURRENT_VERSION}.tar.gz
+_bump_libexec = s/^readonly EXTENSION_VERSION=.*/readonly EXTENSION_VERSION="${NEW_VERSION}"/
+_bump_readme = s/pass ${EXT} $(subst .,\.,${CURRENT_VERSION})/pass ${EXT} ${NEW_VERSION}/g
+
+.PHONY: version
+version:
+	echo '${CURRENT_VERSION}'
+
+.PHONY: version-new
+version-new:
+	echo '${NEW_VERSION}'
+
+.PHONY: release
+release: lint .WAIT check .WAIT commit .WAIT archive .WAIT publish;
+
+.PHONY: commit
+commit:
+	$(info RELEASE		v${NEW_VERSION})
+	sed -i '${_bump_libexec}' ${LIBEXEC}
+	sed -i '${_bump_readme}' README.md
+	stage() { \
+		mode=$$(git ls-tree HEAD -- "$$1" | awk '{ print $$1 }'); \
+		blob=$$(git cat-file -p "HEAD:$$1" | sed "$$2" | git hash-object -w --stdin); \
+		git update-index --cacheinfo "$$mode,$$blob,$$1"; \
+	}; \
+	stage ${LIBEXEC} '${_bump_libexec}'; \
+	stage README.md '${_bump_readme}'
+	git commit -S -m 'Release pass-${EXT} v${NEW_VERSION}'
+	git tag -a 'v${NEW_VERSION}' -m 'pass-${EXT} v${NEW_VERSION}' --local-user=${GPGKEY}
+
+.PHONY: archive
+archive: | ${pkgdest}/
+	$(info ARCHIVE		${_tarball})
+	git archive --format=tar.gz --prefix='pass-${EXT}-${CURRENT_VERSION}/' \
+		--output='${_tarball}' 'v${CURRENT_VERSION}'
+	gpg --armor --default-key ${GPGKEY} --detach-sig '${_tarball}'
+	gpg --verify '${_tarball}.asc'
+
+.PHONY: publish
+publish:
+	$(info PUBLISH		v${CURRENT_VERSION})
+	git push origin main --tags
+	gh release create 'v${CURRENT_VERSION}' --notes-from-tag --repo ${REPO}
+	gh release upload 'v${CURRENT_VERSION}' --repo ${REPO} '${_tarball}' '${_tarball}.asc'
+
 GNUmakefile::;
