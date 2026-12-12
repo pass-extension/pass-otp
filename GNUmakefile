@@ -160,11 +160,22 @@ DISTFILE ::= ${DISTNAME}.tar.gz
 _DISTFILE ::= ${distdir}/${DISTFILE}
 
 .PHONY: dist
-dist: | ${distdir}/
-	$(info GIT-ARCHIVE	${_DISTFILE})
-	git archive --format=tar.gz --prefix='${DISTNAME}/' 'v${DISTVERSION}' >'${_DISTFILE}'
-	gpg --detach-sign --armor '${DISTFILE}'
-	gpg --verify '${DISTFILE}.asc'
+dist: dist-sign;
+
+.PHONY: dist-tar
+dist-tar: ${_DISTFILE};
+
+${_DISTFILE}: %.tar.gz: GNUmakefile | $${@D}/
+	$(info GIT-ARCHIVE	$@)
+	git archive --format=tar.gz --prefix='${DISTNAME}/' 'v${DISTVERSION}' >$@
+
+.PHONY: dist-sign
+dist-sign: ${_DISTFILE}.asc;
+
+${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
+	$(info GPG		$@)
+	gpg --detach-sign --armor $<
+	gpg --verify $@
 
 .PHONY: nothing
 nothing:;
