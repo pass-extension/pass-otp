@@ -203,6 +203,13 @@ version-push:
 	git push origin main
 	git push origin 'v${DISTVERSION}'
 
+.PHONY: release-major release-minor release-patch
+release-major release-minor release-patch: release-%: lint check
+	${MAKE} version-bump-$*
+	${MAKE} dist
+	${MAKE} version-push
+	${MAKE} dist-push
+
 .PHONY: nothing
 nothing:;
 
