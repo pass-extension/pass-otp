@@ -178,6 +178,15 @@ ${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
 	gpg --detach-sign --armor $<
 	gpg --verify $@
 
+version-bump-major: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1 + 1 "." $$2     "." $$3     }')
+version-bump-minor: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1     "." $$2 + 1 "." $$3     }')
+version-bump-patch: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1     "." $$2     "." $$3 + 1 }')
+
+.PHONY: version-bump-major version-bump-minor version-bump-patch
+version-bump-major version-bump-minor version-bump-patch:
+	$(info VERSION		${VERSION_BUMP})
+	sed -i '/^readonly EXTENSION_VERSION=/s/=.*/="${VERSION_BUMP}"/' ${LIBEXEC}
+
 .PHONY: nothing
 nothing:;
 
