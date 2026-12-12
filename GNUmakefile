@@ -178,6 +178,14 @@ ${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
 	gpg --detach-sign --armor $<
 	gpg --verify $@
 
+REPO ?= pass-extension/pass-${EXT}
+
+.PHONY: dist-push
+dist-push: ${_DISTFILE} ${_DISTFILE}.asc
+	$(info GH-RELEASE	v${DISTVERSION})
+	gh release create 'v${DISTVERSION}' --notes-from-tag --repo '${REPO}'
+	gh release upload 'v${DISTVERSION}' --repo '${REPO}' '${_DISTFILE}' '${_DISTFILE}.asc'
+
 version-bump-major: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1 + 1 "." $$2     "." $$3     }')
 version-bump-minor: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1     "." $$2 + 1 "." $$3     }')
 version-bump-patch: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1     "." $$2     "." $$3 + 1 }')
@@ -189,6 +197,12 @@ version-bump-major version-bump-minor version-bump-patch:
 	git add -p ${LIBEXEC}
 	git commit -S -s -m 'Release pass-${EXT} v${VERSION_BUMP}'
 	git tag -s -m 'pass-${EXT}-v${VERSION_BUMP}'
+
+.PHONY: version-push
+version-push:
+	$(info GIT-PUSH	'v${DISTVERSION}')
+	git push origin main
+	git push origin 'v${DISTVERSION}'
 
 .PHONY: nothing
 nothing:;
