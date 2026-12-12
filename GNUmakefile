@@ -154,17 +154,29 @@ check: lint tests;
 
 distdir ?= .dist
 
+DISTFILES ::= $(shell git ls-files)
 DISTVERSION ::= $(shell cat ${EXT}.bash | sed -n 's/^readonly EXTENSION_VERSION="\(.*\)"$$/\1/p')
 DISTNAME ?= pass-${EXT}-${DISTVERSION}
 DISTFILE ::= ${DISTNAME}.tar.gz
 _DISTFILE ::= ${distdir}/${DISTFILE}
 
 .PHONY: dist
-dist: | ${distdir}/
-	$(info GIT-ARCHIVE	${_DISTFILE})
-	git archive --format=.tar.gz --prefix='${DISTNAME}' 'v${DISTVERSION}' >'${_DISTFILE}'
-	gpg --detach-sign --armor '${DISTFILE}'
-	gpg --verify '${DISTFILE}.asc'
+dist: dist-sign;
+
+.PHONY: dist-tar
+dist-tar: ${_DISTFILE};
+
+${_DISTFILE}: %.tar.gz: ${DISTFILES} GNUmakefile | $${@D}/
+	$(info GIT-ARCHIVE	$@)
+	git archive --format=tar.gz --prefix=${DISTNAME} 'v${DISTVERSION}' >$@
+
+.PHONY: dist-sign
+dist-sign: ${_DISTFILE}.asc;
+
+${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
+	$(info GPG		$@)
+	gpg --detach-sign --armor $<
+	gpg --verify $@
 
 .PHONY: nothing
 nothing:;
