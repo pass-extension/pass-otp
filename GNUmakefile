@@ -152,6 +152,20 @@ check: lint tests;
 	$(info MKDIR		$@)
 	mkdir -p $@
 
+distdir ?= .dist
+
+DISTVERSION ::= $(shell cat ${EXT}.bash | sed -n 's/^readonly EXTENSION_VERSION="\(.*\)"$$/\1/p')
+DISTNAME ?= pass-${EXT}-${DISTVERSION}
+DISTFILE ::= ${DISTNAME}.tar.gz
+_DISTFILE ::= ${distdir}/${DISTFILE}
+
+.PHONY: dist
+dist: | ${distdir}/
+	$(info GIT-ARCHIVE	${_DISTFILE})
+	git archive --format=.tar.gz --prefix='${DISTNAME}' 'v${DISTVERSION}' >'${_DISTFILE}'
+	gpg --detach-sign --armor '${DISTFILE}'
+	gpg --verify '${DISTFILE}.asc'
+
 .PHONY: nothing
 nothing:;
 
