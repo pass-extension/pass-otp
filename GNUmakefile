@@ -152,6 +152,63 @@ check: lint tests;
 	$(info MKDIR		$@)
 	mkdir -p $@
 
+distdir ?= .dist
+
+DISTFILES ::= $(shell git ls-files)
+DISTVERSION ::= $(shell cat ${EXT}.bash | sed -n 's/^readonly EXTENSION_VERSION="\(.*\)"$$/\1/p')
+DISTNAME ?= pass-${EXT}-${DISTVERSION}
+DISTFILE ::= ${DISTNAME}.tar.gz
+_DISTFILE ::= ${distdir}/${DISTFILE}
+
+.PHONY: dist
+dist: dist-sign;
+
+.PHONY: dist-tar
+dist-tar: ${_DISTFILE};
+
+${_DISTFILE}: %.tar.gz: ${DISTFILES} GNUmakefile | $${@D}/
+	$(info GIT-ARCHIVE	$@)
+	git archive --format=tar.gz --prefix=${DISTNAME} 'v${DISTVERSION}' >$@
+
+.PHONY: dist-sign
+dist-sign: ${_DISTFILE}.asc;
+
+${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
+	$(info GPG		$@)
+	gpg --detach-sign --armor $<
+	gpg --verify $@
+
+REPO ?= pass-extension/pass-${EXT}
+
+.PHONY: dist-push
+dist-push: ${_DISTFILE} ${_DISTFILE}.asc
+	$(info GH-RELEASE	v${DISTVERSION})
+	gh release create 'v${DISTVERSION}' --notes-from-tag --repo '${REPO}'
+	gh release upload 'v${DISTVERSION}' --repo '${REPO}' '${_DISTFILE}' '${_DISTFILE}.asc'
+
+version-bump-major: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1 + 1 "." $$2     "." $$3     }')
+version-bump-minor: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1     "." $$2 + 1 "." $$3     }')
+version-bump-patch: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1     "." $$2     "." $$3 + 1 }')
+
+.PHONY: version-bump-major version-bump-minor version-bump-patch
+version-bump-major version-bump-minor version-bump-patch:
+	$(info VERSION		${VERSION_BUMP})
+	sed -i '/^readonly EXTENSION_VERSION=/s/=.*/="${VERSION_BUMP}"/' ${LIBEXEC}
+	git add -p ${LIBEXEC}
+	git commit -S -s -m 'Release pass-${EXT} v${VERSION_BUMP}'
+	git tag -s -m 'pass-${EXT}-v${VERSION_BUMP}'
+
+.PHONY: version-push
+version-push:
+	$(info GIT-PUSH	'v${DISTVERSION}')
+	git push origin main
+	git push origin 'v${DISTVERSION}'
+
+.PHONY: release-major release-minor release-patch
+release-major release-minor release-patch: release-%: lint check
+	${MAKE} version-bump-$*
+	${MAKE} dist-push
+
 .PHONY: nothing
 nothing:;
 

@@ -28,7 +28,7 @@ from `pass otp`, and [browserpass] generates TOTP codes from the same `otpauth:/
 ## Usage
 
 ```
-pass otp 1.2.0 - Manage one-time-password (OTP) tokens.
+pass otp - Manage one-time-password (OTP) tokens.
 
 Usage:
 
