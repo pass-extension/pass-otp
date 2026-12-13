@@ -6,7 +6,6 @@
 
 set -o pipefail
 
-readonly EXTENSION_VERSION="1.2.0"
 OATH=$(command -v oathtool)
 OTPTOOL=$(command -v otptool)
 readonly OATH OTPTOOL
@@ -233,14 +232,14 @@ otp_insert() {
 	fi
 }
 
-cmd_otp_version() {
+cmd_otp_name() {
 	cat <<-_EOF
-		$PROGRAM $COMMAND $EXTENSION_VERSION - Manage one-time-password (OTP) tokens.
+		$PROGRAM $COMMAND - Manage one-time-password (OTP) tokens.
 	_EOF
 }
 
 cmd_otp_usage() {
-	cmd_otp_version
+	cmd_otp_name
 	echo
 	cat <<-_EOF
 		Usage:
@@ -558,13 +557,9 @@ cmd_otp_validate() {
 }
 
 case "$1" in
-help | --help | -h)
+help | --help | -h | version | --version)
 	shift
 	cmd_otp_usage "$@"
-	;;
-version | --version)
-	shift
-	cmd_otp_version "$@"
 	;;
 insert | add)
 	shift
