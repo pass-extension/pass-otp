@@ -192,6 +192,7 @@ version-bump-patch: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ pr
 .PHONY: version-bump-major version-bump-minor version-bump-patch
 version-bump-major version-bump-minor version-bump-patch:
 	$(info VERSION		${VERSION_BUMP})
+	git describe --dirty | grep -v dirty >/dev/null
 	sed -i '/EXTENSION_VERSION=/s/=.*/="${VERSION_BUMP}"/' ${LIBEXEC}
 	git add ${LIBEXEC}
 	git commit -S -s -m 'Release pass-${EXT} v${VERSION_BUMP}'
