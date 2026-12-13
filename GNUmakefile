@@ -216,3 +216,5 @@ nothing:;
 fmt: lint-shfmt;
 
 GNUmakefile::;
+
+.DELETE_ON_ERROR:
