@@ -182,8 +182,9 @@ ${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
 REPO ?= pass-extension/pass-${EXT}
 
 .PHONY: dist-push
-dist-push: ${_DISTFILE} ${_DISTFILE}.asc
+dist-push: ${_DISTFILE}.asc ${_DISTFILE}
 	$(info GH-RELEASE	v${DISTVERSION})
+	gpg --verify $<
 	gh release create 'v${DISTVERSION}' --repo='${REPO}' --notes-from-tag
 	gh release upload 'v${DISTVERSION}' --repo='${REPO}' $^
 
