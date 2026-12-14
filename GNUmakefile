@@ -169,12 +169,14 @@ ${_DISTFILE}: %.tar.gz: GNUmakefile | $${@D}/
 	$(info GIT-ARCHIVE	$@)
 	git archive --format=tar.gz --prefix='${DISTNAME}/' 'v${DISTVERSION}' >$@
 
+GPGKEY ?= 06A26D531D56C42D66805049C5469996F0DF68EC
+
 .PHONY: dist-sign
 dist-sign: ${_DISTFILE}.asc;
 
 ${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
 	$(info GPG		$@)
-	gpg --detach-sign --armor $<
+	gpg --detach-sign --armor --default-key=${GPGKEY} $<
 	gpg --verify $@
 
 REPO ?= pass-extension/pass-${EXT}
@@ -195,8 +197,8 @@ version-bump-major version-bump-minor version-bump-patch:
 	git describe --dirty | grep -v dirty >/dev/null
 	sed -i '/EXTENSION_VERSION=/s/=.*/="${VERSION_BUMP}"/' ${LIBEXEC}
 	git add ${LIBEXEC}
-	git commit -S -s -m 'Release pass-${EXT} v${VERSION_BUMP}'
-	git tag -s -m 'pass-${EXT}-v${VERSION_BUMP}' 'v${VERSION_BUMP}'
+	git commit --gpg-sign='${GPGKEY}' -s -m 'Release pass-${EXT} v${VERSION_BUMP}'
+	git tag -s --local-user='${GPGKEY}' -m 'pass-${EXT}-v${VERSION_BUMP}' 'v${VERSION_BUMP}'
 
 .PHONY: version-push
 version-push:
