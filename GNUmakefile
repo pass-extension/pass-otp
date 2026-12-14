@@ -185,7 +185,7 @@ REPO ?= pass-extension/pass-${EXT}
 dist-push: ${_DISTFILE}.asc ${_DISTFILE}
 	$(info GH-RELEASE	v${DISTVERSION})
 	gpg --verify $<
-	gh release create 'v${DISTVERSION}' --repo='${REPO}' --notes-from-tag
+	gh release create 'v${DISTVERSION}' --repo='${REPO}' --verify-tag --notes-from-tag
 	gh release upload 'v${DISTVERSION}' --repo='${REPO}' $^
 
 version-bump-major: VERSION_BUMP ::= $(shell echo ${DISTVERSION} | awk -F. '{ print $$1 + 1 "." $$2     "." $$3     }')
