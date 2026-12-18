@@ -23,35 +23,9 @@ include ${MAKEFILEDIR_}/build.mk
 include ${MAKEFILEDIR_}/check.mk
 include ${MAKEFILEDIR_}/install.mk
 include ${MAKEFILEDIR_}/version.mk
+include ${MAKEFILEDIR_}/dist.mk
 
 
-DISTFILE ::= ${DISTNAME}.tar.gz
-_DISTFILE ::= ${distdir}/${DISTFILE}
-
-.PHONY: dist
-dist: dist-sign;
-
-.PHONY: dist-tar
-dist-tar: ${_DISTFILE};
-
-${_DISTFILE}: %.tar.gz: ${MK} | $${@D}/
-	$(info GIT-ARCHIVE	$@)
-	git archive --format=tar.gz --prefix='${DISTNAME}/' 'v${DISTVERSION}' >$@
-
-.PHONY: dist-sign
-dist-sign: ${_DISTFILE}.asc;
-
-${_DISTFILE}.asc: %.asc: % ${MK} | $${@D}/
-	$(info GPG		$@)
-	gpg --detach-sign --armor --default-key=${GPGKEY} $<
-	gpg --verify $@
-
-.PHONY: dist-push
-dist-push: ${_DISTFILE}.asc ${_DISTFILE}
-	$(info GH-RELEASE	v${DISTVERSION})
-	gpg --verify $<
-	gh release create 'v${DISTVERSION}' --repo='${REPO}' --verify-tag --notes-from-tag
-	gh release upload 'v${DISTVERSION}' --repo='${REPO}' $^
 
 .PHONY: release-major release-minor release-patch
 release-major release-minor release-patch: release-%: lint check
