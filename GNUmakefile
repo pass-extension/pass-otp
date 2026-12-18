@@ -80,25 +80,25 @@ install_share: install-share
 .PHONY: install-share
 install-share: install-man ${_bashcomp} ${_zshcomp};
 
-${_bashcomp}: ${DESTDIR}${bashcompdir}/%: ${BASHCOMPDIR_}/% GNUmakefile
+${_bashcomp}: ${DESTDIR}${bashcompdir}/%: ${BASHCOMPDIR_}/% ${MK}
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
-${_zshcomp}: ${DESTDIR}${zshcompdir}/%: ${ZSHCOMPDIR_}/% GNUmakefile
+${_zshcomp}: ${DESTDIR}${zshcompdir}/%: ${ZSHCOMPDIR_}/% ${MK}
 	$(info  INSTALL         $@)
 	${INSTALL_DATA} -D -T $< $@
 
 .PHONY: install-man
 install-man: ${_manpages};
 
-${_manpages}: ${DESTDIR}${mandir}/%.1: ${MANDIR_}/%.1 GNUmakefile
+${_manpages}: ${DESTDIR}${mandir}/%.1: ${MANDIR_}/%.1 ${MK}
 	$(info	INSTALL		$@)
 	${INSTALL_DATA} -D -T $< $@
 
 .PHONY: install-libexec
 install-libexec: ${_libexec};
 
-${_libexec}: ${LIBEXEC} GNUmakefile
+${_libexec}: ${LIBEXEC} ${MK}
 	$(info  INSTALL         $@)
 	${INSTALL_PROGRAM} -D -T $< $@
 
@@ -126,12 +126,12 @@ SHELL_FILES ::= $(sort $(wildcard ${EXT}.bash tests/commons tests/extension test
 _LINT_SHELLCHECK ::= $(patsubst %, ${builddir}/%.lint-shellcheck.touch, ${SHELL_FILES})
 _LINT_SHFMT ::= $(patsubst %, ${builddir}/%.lint-shfmt.touch, ${SHELL_FILES})
 
-${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % GNUmakefile | $${@D}/
+${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % ${MK} | $${@D}/
 	$(info SHELLCHECK	$@)
 	shellcheck --shell=bash $<
 	touch $@
 
-${_LINT_SHFMT}: ${builddir}/%.lint-shfmt.touch: % GNUmakefile | $${@D}/
+${_LINT_SHFMT}: ${builddir}/%.lint-shfmt.touch: % ${MK} | $${@D}/
 	$(info SHFMT		$@)
 	shfmt --language-dialect=bash -d ${SHFMTFLAGS} $< >&2
 	touch $@
@@ -165,7 +165,7 @@ dist: dist-sign;
 .PHONY: dist-tar
 dist-tar: ${_DISTFILE};
 
-${_DISTFILE}: %.tar.gz: GNUmakefile | $${@D}/
+${_DISTFILE}: %.tar.gz: ${MK} | $${@D}/
 	$(info GIT-ARCHIVE	$@)
 	git archive --format=tar.gz --prefix='${DISTNAME}/' 'v${DISTVERSION}' >$@
 
@@ -174,7 +174,7 @@ GPGKEY ?= 06A26D531D56C42D66805049C5469996F0DF68EC
 .PHONY: dist-sign
 dist-sign: ${_DISTFILE}.asc;
 
-${_DISTFILE}.asc: %.asc: % GNUmakefile | $${@D}/
+${_DISTFILE}.asc: %.asc: % ${MK} | $${@D}/
 	$(info GPG		$@)
 	gpg --detach-sign --armor --default-key=${GPGKEY} $<
 	gpg --verify $@
@@ -220,6 +220,6 @@ nothing:;
 .PHONY: fmt
 fmt: lint-shfmt;
 
-GNUmakefile::;
+${MK}::;
 
 .DELETE_ON_ERROR:
