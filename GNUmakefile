@@ -19,24 +19,10 @@ all:
 .SECONDEXPANSION:
 
 include ${MAKEFILEDIR_}/lint.mk
+include ${MAKEFILEDIR_}/check.mk
 include ${MAKEFILEDIR_}/install.mk
 include ${MAKEFILEDIR_}/version.mk
 
-
-T ::= $(sort $(wildcard tests/*.sh))
-_T ::= $(patsubst %, test-%, ${T})
-export COVERAGE TMP
-
-.PHONY: tests
-tests: ${_T}
-	tests/results
-
-.PHONY: ${_T}
-${_T}: test-%: % | ${TMP}/ ${BUILDTMPDIR}/sharness/
-	$< ${PASS_TEST_OPTS}
-
-.PHONY: check
-check: lint tests;
 
 %/:
 	$(info MKDIR		$@)
