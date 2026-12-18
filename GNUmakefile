@@ -19,14 +19,11 @@ all:
 .SECONDEXPANSION:
 
 include ${MAKEFILEDIR_}/lint.mk
+include ${MAKEFILEDIR_}/build.mk
 include ${MAKEFILEDIR_}/check.mk
 include ${MAKEFILEDIR_}/install.mk
 include ${MAKEFILEDIR_}/version.mk
 
-
-%/:
-	$(info MKDIR		$@)
-	mkdir -p $@
 
 DISTFILE ::= ${DISTNAME}.tar.gz
 _DISTFILE ::= ${distdir}/${DISTFILE}
