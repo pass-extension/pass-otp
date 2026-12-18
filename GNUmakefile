@@ -18,6 +18,7 @@ all:
 
 .SECONDEXPANSION:
 
+include ${MAKEFILEDIR_}/help.mk
 include ${MAKEFILEDIR_}/lint.mk
 include ${MAKEFILEDIR_}/build.mk
 include ${MAKEFILEDIR_}/check.mk
