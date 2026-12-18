@@ -18,6 +18,8 @@ all:
 
 .SECONDEXPANSION:
 
+include ${MAKEFILEDIR_}/lint.mk
+
 .PHONY: install_share
 install_share: install-share
 	$(warning 'install_share' is a deprecated alias for 'install-share'.)
@@ -62,28 +64,6 @@ tests: ${_T}
 .PHONY: ${_T}
 ${_T}: test-%: % | ${TMP}/ ${BUILDTMPDIR}/sharness/
 	$< ${PASS_TEST_OPTS}
-
-_LINT_SHELLCHECK ::= $(patsubst %, ${builddir}/%.lint-shellcheck.touch, ${SHELL_FILES})
-_LINT_SHFMT ::= $(patsubst %, ${builddir}/%.lint-shfmt.touch, ${SHELL_FILES})
-
-${_LINT_SHELLCHECK}: ${builddir}/%.lint-shellcheck.touch: % ${MK} | $${@D}/
-	$(info SHELLCHECK	$@)
-	shellcheck --shell=bash $<
-	touch $@
-
-${_LINT_SHFMT}: ${builddir}/%.lint-shfmt.touch: % ${MK} | $${@D}/
-	$(info SHFMT		$@)
-	shfmt --language-dialect=bash -d ${SHFMTFLAGS} $< >&2
-	touch $@
-
-.PHONY: lint-shellcheck
-lint-shellcheck: ${_LINT_SHELLCHECK};
-
-.PHONY: lint
-lint: lint-shellcheck lint-shfmt;
-
-.PHONY: lint-shfmt
-lint-shfmt: ${_LINT_SHFMT};
 
 .PHONY: check
 check: lint tests;
@@ -148,9 +128,6 @@ release-major release-minor release-patch: release-%: lint check
 
 .PHONY: nothing
 nothing:;
-
-.PHONY: fmt
-fmt: lint-shfmt;
 
 ${MK}::;
 
