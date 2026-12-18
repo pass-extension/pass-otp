@@ -24,15 +24,8 @@ include ${MAKEFILEDIR_}/check.mk
 include ${MAKEFILEDIR_}/install.mk
 include ${MAKEFILEDIR_}/version.mk
 include ${MAKEFILEDIR_}/dist.mk
+include ${MAKEFILEDIR_}/release.mk
 
-
-
-.PHONY: release-major release-minor release-patch
-release-major release-minor release-patch: release-%: lint check
-	${MAKE} version-bump-$*
-	${MAKE} dist
-	${MAKE} version-push
-	${MAKE} dist-push
 
 .PHONY: nothing
 nothing:;
